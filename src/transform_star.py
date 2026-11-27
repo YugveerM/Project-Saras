@@ -4,13 +4,14 @@ Star Schema Transformation ETL Script
 Track A - Geospatial Earthquake & Weather Alerts Pipeline
 
 Extracts clean normalized records from the 3NF database (or landing files),
-generates dimension surrogate keys, computes analytical derived metrics
-(such as Gutenberg-Richter seismic energy), and populates the Star Schema
-fact and dimension tables for OLAP reporting.
+generates dimension surrogate keys with Kimball dimension lookups, computes
+analytical derived metrics (such as Gutenberg-Richter seismic energy), and
+populates the Star Schema fact and dimension tables for OLAP reporting.
 """
 
 import argparse
 import datetime
+import hashlib
 import math
 import os
 import re
@@ -19,6 +20,11 @@ import sys
 from typing import Dict, List, Optional, Tuple
 
 import pandas as pd
+
+
+def make_surrogate_key(text: str, modulo: int = 10000000) -> int:
+    """Generates a strictly deterministic surrogate integer key from a string."""
+    return int(hashlib.md5(text.encode("utf-8")).hexdigest()[:7], 16) % modulo + 1
 
 
 def get_latitude_band(lat: float) -> str:
@@ -127,7 +133,7 @@ def calculate_seismic_energy(mag: float) -> float:
     return round(math.pow(10, exponent), 2)
 
 
-def run_transformations(db_path: str, star_ddl_path: str):
+def run_transformations(db_path: str, star_ddl_path: str, clean_start: bool = False):
     """Orchestrates transformation from 3NF tables into Star Schema."""
     if not os.path.exists(db_path):
         raise FileNotFoundError(f"Database not found at {db_path}. Please run load_normalized.py first.")
@@ -141,6 +147,26 @@ def run_transformations(db_path: str, star_ddl_path: str):
     conn.commit()
 
     cursor = conn.cursor()
+
+    if clean_start:
+        cursor.execute("DELETE FROM fact_earthquake_weather_events;")
+        cursor.execute("DELETE FROM dim_alert_severity;")
+        cursor.execute("DELETE FROM dim_weather_condition;")
+        cursor.execute("DELETE FROM dim_source;")
+        cursor.execute("DELETE FROM dim_location;")
+        cursor.execute("DELETE FROM dim_time;")
+        cursor.execute("DELETE FROM dim_date;")
+        conn.commit()
+
+    # Pre-load existing dimension surrogate keys for stable lookups
+    cursor.execute("SELECT location_id, location_key FROM dim_location")
+    existing_locations = dict(cursor.fetchall())
+
+    cursor.execute("SELECT source_code, source_key FROM dim_source")
+    existing_sources = dict(cursor.fetchall())
+
+    cursor.execute("SELECT alert_level || '_' || magnitude_category || '_' || tsunami_hazard_level, severity_key FROM dim_alert_severity")
+    existing_severities = dict(cursor.fetchall())
 
     # Query source 3NF data
     raw_query = """
@@ -217,9 +243,10 @@ def run_transformations(db_path: str, star_ddl_path: str):
                 get_time_of_day(dt.hour)
             )
 
-        # 3. Location Dimension
+        # 3. Location Dimension (Lookup existing or create deterministic surrogate key)
         loc_id = row["location_id"]
-        loc_key = abs(hash(loc_id)) % 10000000
+        loc_key = existing_locations.get(loc_id) or make_surrogate_key(loc_id, 10000000)
+        existing_locations[loc_id] = loc_key
         if loc_id not in dim_location_records:
             dim_location_records[loc_id] = (
                 loc_key,
@@ -233,9 +260,10 @@ def run_transformations(db_path: str, star_ddl_path: str):
                 get_elevation_tier(row["elevation_m"])
             )
 
-        # 4. Source Dimension
+        # 4. Source Dimension (Lookup existing or create deterministic surrogate key)
         src_code = row["source_code"]
-        src_key = abs(hash(src_code)) % 100000
+        src_key = existing_sources.get(src_code) or make_surrogate_key(src_code, 100000)
+        existing_sources[src_code] = src_key
         if src_code not in dim_source_records:
             dim_source_records[src_code] = (
                 src_key,
@@ -249,7 +277,7 @@ def run_transformations(db_path: str, star_ddl_path: str):
         cond_name, precip_cat, sev_tier = get_weather_attributes(w_code)
         if w_code not in dim_weather_records:
             dim_weather_records[w_code] = (
-                w_code,  # using weather code directly as key
+                w_code,
                 w_code,
                 cond_name,
                 precip_cat,
@@ -261,7 +289,8 @@ def run_transformations(db_path: str, star_ddl_path: str):
         mag_cat = get_magnitude_category(float(row["magnitude"]))
         tsunami_hazard = "Tsunami Warning Active" if row["tsunami_flag"] == 1 else "No Threat"
         sev_composite = f"{alert_lvl}_{mag_cat}_{tsunami_hazard}"
-        sev_key = abs(hash(sev_composite)) % 100000
+        sev_key = existing_severities.get(sev_composite) or make_surrogate_key(sev_composite, 100000)
+        existing_severities[sev_composite] = sev_key
         if sev_key not in dim_severity_records:
             dim_severity_records[sev_key] = (
                 sev_key,
@@ -271,7 +300,7 @@ def run_transformations(db_path: str, star_ddl_path: str):
             )
 
         # 7. Fact Table Record
-        fact_id = idx + 1
+        fact_id = make_surrogate_key(row["earthquake_id"], 100000000)
         seismic_joules = calculate_seismic_energy(float(row["magnitude"]))
         fact_records.append((
             fact_id,
@@ -298,7 +327,7 @@ def run_transformations(db_path: str, star_ddl_path: str):
             seismic_joules
         ))
 
-    # Bulk insert into Dimensions
+    # Upsert Dimensions
     cursor.executemany("""
         INSERT OR REPLACE INTO dim_date (
             date_key, full_date, day_of_week, day_name, day_of_month,
@@ -338,7 +367,7 @@ def run_transformations(db_path: str, star_ddl_path: str):
         ) VALUES (?, ?, ?, ?)
     """, list(dim_severity_records.values()))
 
-    # Bulk insert into Fact
+    # Upsert Fact
     cursor.executemany("""
         INSERT OR REPLACE INTO fact_earthquake_weather_events (
             event_fact_id, earthquake_id, date_key, time_key, location_key,
@@ -386,9 +415,10 @@ def main():
     parser = argparse.ArgumentParser(description="Transform normalized data into Star Schema.")
     parser.add_argument("--db-path", default="data/normalized_earthquakes.db", help="Path to SQLite database")
     parser.add_argument("--star-ddl", default="sql/create_star_schema.sql", help="Path to Star Schema DDL")
+    parser.add_argument("--clean-start", action="store_true", help="Truncate star schema tables before running")
     args = parser.parse_args()
 
-    run_transformations(args.db_path, args.star_ddl)
+    run_transformations(args.db_path, args.star_ddl, clean_start=args.clean_start)
 
 
 if __name__ == "__main__":
