@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Earthquake & Weather Alerts - Analytical Dashboard</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --accent: #38bdf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    .metric-card {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.9) 100%);
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body class="p-4 md:p-6 antialiased">
+  <div class="max-w-7xl mx-auto space-y-6">
+
+    <!-- Header Section -->
+    <header class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-700">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20">
+            Track A &bull; Geospatial Medallion Pipeline
+          </span>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            Gold Reporting Layer
+          </span>
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight mt-1 text-slate-100">
+          Earthquake & Weather Alerts Analytics
+        </h1>
+        <p class="text-xs md:text-sm text-slate-400 mt-0.5">
+          Real-time cross-sectional analytics joining USGS seismic hazards with Open-Meteo atmospheric metrics
+        </p>
+      </div>
+      <div class="text-right text-xs text-slate-400">
+        <div>Generated: <span class="text-slate-200 font-mono" id="ts-field">2026-11-27 06:54:49 UTC</span></div>
+        <div>Data Engine: <span class="text-sky-400 font-medium">Databricks Delta Lake / SQLite 3NF Star Schema</span></div>
+      </div>
+    </header>
+
+    <!-- Top KPI Metric Cards -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div class="metric-card rounded-xl p-3.5 shadow-sm">
+        <div class="text-xs font-medium text-slate-400">Total Events</div>
+        <div class="text-2xl font-bold text-sky-400 mt-1" id="kpi-total">17</div>
+        <div class="text-[11px] text-slate-500 mt-0.5">Active USGS records</div>
+      </div>
+      <div class="metric-card rounded-xl p-3.5 shadow-sm">
+        <div class="text-xs font-medium text-slate-400">Max Magnitude</div>
+        <div class="text-2xl font-bold text-amber-400 mt-1" id="kpi-max-mag">5 M</div>
+        <div class="text-[11px] text-slate-500 mt-0.5">Peak Richter scale</div>
+      </div>
+      <div class="metric-card rounded-xl p-3.5 shadow-sm">
+        <div class="text-xs font-medium text-slate-400">Avg Magnitude</div>
+        <div class="text-2xl font-bold text-emerald-400 mt-1">1.88 M</div>
+        <div class="text-[11px] text-slate-500 mt-0.5">Mean seismic intensity</div>
+      </div>
+      <div class="metric-card rounded-xl p-3.5 shadow-sm">
+        <div class="text-xs font-medium text-slate-400">Avg Hypocenter Depth</div>
+        <div class="text-2xl font-bold text-indigo-400 mt-1">19.02 <span class="text-xs font-normal">km</span></div>
+        <div class="text-[11px] text-slate-500 mt-0.5">Subsurface depth</div>
+      </div>
+      <div class="metric-card rounded-xl p-3.5 shadow-sm">
+        <div class="text-xs font-medium text-slate-400">Seismic Energy</div>
+        <div class="text-2xl font-bold text-rose-400 mt-1">2.50e+12 <span class="text-xs font-normal">J</span></div>
+        <div class="text-[11px] text-slate-500 mt-0.5">Gutenberg-Richter</div>
+      </div>
+      <div class="metric-card rounded-xl p-3.5 shadow-sm">
+        <div class="text-xs font-medium text-slate-400">Avg Surface Temp</div>
+        <div class="text-2xl font-bold text-teal-400 mt-1">5.8 °C</div>
+        <div class="text-[11px] text-slate-500 mt-0.5">Open-Meteo local</div>
+      </div>
+    </div>
+
+    <!-- Visual Charts Row -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      
+      <!-- Chart 1: Regional Seismic Activity Breakdown -->
+      <div class="metric-card rounded-xl p-4 border border-slate-700/80">
+        <h3 class="text-sm font-semibold text-slate-200 flex items-center justify-between">
+          <span>Regional Event Distribution</span>
+          <span class="text-xs text-slate-400 font-normal">Events by Region</span>
+        </h3>
+        <div class="mt-4 space-y-3" id="regional-bars">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Chart 2: Magnitude Category Breakdown -->
+      <div class="metric-card rounded-xl p-4 border border-slate-700/80">
+        <h3 class="text-sm font-semibold text-slate-200 flex items-center justify-between">
+          <span>Magnitude Tiers</span>
+          <span class="text-xs text-slate-400 font-normal">Geological Scale</span>
+        </h3>
+        <div class="mt-4 space-y-3" id="mag-bars">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Chart 3: Simultaneous Weather Conditions -->
+      <div class="metric-card rounded-xl p-4 border border-slate-700/80">
+        <h3 class="text-sm font-semibold text-slate-200 flex items-center justify-between">
+          <span>Correlated Weather Conditions</span>
+          <span class="text-xs text-slate-400 font-normal">WMO Weather Codes</span>
+        </h3>
+        <div class="mt-4 space-y-3" id="weather-bars">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Analytical Data Table & Filter Controls -->
+    <div class="metric-card rounded-xl p-4 border border-slate-700/80 space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-700/60">
+        <div>
+          <h2 class="text-base font-bold text-slate-100">Gold Fact Table: Seismic & Weather Events</h2>
+          <p class="text-xs text-slate-400">Conformed dimensional view joining USGS epicenters with Open-Meteo surface observations</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search region, location, weather..."
+            class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-500"
+          />
+          <select
+            id="filter-category"
+            class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-sky-500"
+          >
+            <option value="ALL">All Magnitudes</option>
+            <option value="Micro">Micro (<2.0)</option>
+            <option value="Minor">Minor (2.0-3.9)</option>
+            <option value="Light">Light (4.0-4.9)</option>
+            <option value="Moderate">Moderate (5.0-5.9)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto max-h-96">
+        <table class="w-full text-left text-xs text-slate-300">
+          <thead class="text-[11px] uppercase tracking-wider bg-slate-800/80 text-slate-400 sticky top-0">
+            <tr>
+              <th class="py-2.5 px-3">Event ID</th>
+              <th class="py-2.5 px-3">Date/Time (UTC)</th>
+              <th class="py-2.5 px-3">Location & Region</th>
+              <th class="py-2.5 px-3 text-right">Magnitude</th>
+              <th class="py-2.5 px-3 text-right">Depth (km)</th>
+              <th class="py-2.5 px-3">Weather Condition</th>
+              <th class="py-2.5 px-3 text-right">Temp (°C)</th>
+              <th class="py-2.5 px-3 text-right">Wind (km/h)</th>
+              <th class="py-2.5 px-3 text-right">Seismic Energy (J)</th>
+            </tr>
+          </thead>
+          <tbody id="table-body" class="divide-y divide-slate-800">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+      <div class="text-[11px] text-slate-500 flex justify-between items-center pt-2">
+        <span id="record-count-indicator">Showing records...</span>
+        <span>Storage Engine: <strong>Databricks Delta Lake / SQLite 3NF</strong></span>
+      </div>
+    </div>
+
+    <!-- SQL Reporting Queries Reference Box -->
+    <div class="metric-card rounded-xl p-4 border border-slate-700/80">
+      <h3 class="text-sm font-semibold text-slate-200">Analytical SQL Queries (Reporting Layer Reference)</h3>
+      <p class="text-xs text-slate-400 mt-0.5">Use these views in Databricks SQL Dashboards, Power BI, Tableau, or CLI:</p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
+        <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 font-mono text-[11px] text-slate-300 overflow-x-auto">
+          <div class="text-sky-400 font-bold mb-1">// View 1: Regional Seismic & Weather Summary</div>
+          <code>SELECT region, year, month_name,<br>
+  COUNT(event_fact_id) AS total_events,<br>
+  ROUND(AVG(magnitude), 2) AS avg_magnitude,<br>
+  ROUND(AVG(temperature_2m_c), 1) AS avg_temperature_c<br>
+FROM fact_earthquake_weather_events f<br>
+JOIN dim_location l ON f.location_key = l.location_key<br>
+GROUP BY region;</code>
+        </div>
+        <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 font-mono text-[11px] text-slate-300 overflow-x-auto">
+          <div class="text-amber-400 font-bold mb-1">// View 2: High Significance Alerts Monitor</div>
+          <code>SELECT earthquake_id, place_description,<br>
+  magnitude, significance, weather_condition,<br>
+  temperature_2m_c, wind_speed_10m_kmh<br>
+FROM v_high_significance_events<br>
+WHERE significance &gt;= 100 OR magnitude &gt;= 2.5<br>
+ORDER BY significance DESC;</code>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const data = {"generated_at": "2026-11-27 06:54:49 UTC", "kpis": {"total_events": 17, "max_magnitude": 5, "avg_magnitude": 1.88, "avg_depth_km": 19.02, "total_energy_joules": "2.50e+12", "tsunami_alerts": 0, "avg_temp_c": 5.8}, "facts": [{"earthquake_id": "us6000udua", "full_date": "2026-11-27", "time_utc": "4:44", "place_description": "Off the coast of Aisen, Chile", "country_or_state": "Chile", "latitude": -44.568, "longitude": -79.7614, "latitude_band": "Temperate", "elevation_tier": "Lowland (<200m)", "network_name": "USGS National Earthquake Information Center (NEIC)", "alert_level": "none", "magnitude_category": "Moderate (5.0-5.9)", "tsunami_hazard_level": "No Threat", "magnitude": 5, "depth_km": 10, "significance": 385, "felt_reports": 0, "tsunami_flag": 0, "condition_name": "Overcast", "weather_severity": "Normal", "temperature_2m_c": 12.1, "apparent_temperature_c": 7.5, "relative_humidity_pct": 88, "precipitation_mm": 0, "wind_speed_10m_kmh": 31.9, "surface_pressure_hpa": 1019.4, "seismic_energy_joules": 1995262314968.88}, {"earthquake_id": "us6000udu6", "full_date": "2026-11-27", "time_utc": "4:17", "place_description": "155 km WNW of Tobelo, Indonesia", "country_or_state": "Indonesia", "latitude": 2.0437, "longitude": 126.6462, "latitude_band": "Tropical", "elevation_tier": "Lowland (<200m)", "network_name": "USGS National Earthquake Information Center (NEIC)", "alert_level": "none", "magnitude_category": "Light (4.0-4.9)", "tsunami_hazard_level": "No Threat", "magnitude": 4.6, "depth_km": 42.538, "significance": 326, "felt_reports": 0, "tsunami_flag": 0, "condition_name": "Clear sky", "weather_severity": "Normal", "temperature_2m_c": 29.2, "apparent_temperature_c": 32.5, "relative_humidity_pct": 72, "precipitation_mm": 0, "wind_speed_10m_kmh": 17.7, "surface_pressure_hpa": 1011.1, "seismic_energy_joules": 501187233627.27}, {"earthquake_id": "aka2026xlxxzl", "full_date": "2026-11-27", "time_utc": "5:21", "place_description": "68 km E of McCarthy, Alaska", "country_or_state": "Alaska", "latitude": 61.553, "longitude": -141.66, "latitude_band": "Temperate", "elevation_tier": "Alpine (>2500m)", "network_name": "Alaska Earthquake Center", "alert_level": "none", "magnitude_category": "Minor (2.0-3.9)", "tsunami_hazard_level": "No Threat", "magnitude": 2.1, "depth_km": 2.2, "significance": 68, "felt_reports": 0, "tsunami_flag": 0, "condition_name": "Partly cloudy", "weather_severity": "Normal", "temperature_2m_c": -13, "apparent_temperature_c": -17.9, "relative_humidity_pct": 71, "precipitation_mm": 0, "wind_speed_10m_kmh": 8.5, "surface_pressure_hpa": 722.1, "seismic_energy_joules": 89125093.81}, {"earthquake_id": "pr71540153", "full_date": "2026-11-27", "time_utc": "5:12", "place_description": "7 km SSE of Maria Antonia, Puerto Rico", "country_or_state": "Puerto Rico", "latitude": 17.9228333333333, "longitude": -66.8525, "latitude_band": "Tropical", "elevation_tier": "Lowland (<200m)", "network_name": "Puerto Rico Seismic Network", "alert_level": "none", "magnitude_category": "Minor (2.0-3.9)", "tsunami_hazard_level": "No Threat", "magnitude": 2.1, "depth_km": 15.43, "significance": 68, "felt_reports": 0, "tsunami_flag": 0, "condition_name": "Clear sky", "weather_severity": "Normal", "temperature_2m_c": 26.9, "apparent_temperature_c": 30.2, "relative_humidity_pct": 74, "precipitation_mm": 0, "wind_speed_10m_kmh": 11.4, "surface_pressure_hpa": 1014.7, "seismic_energy_joules": 89125093.81}, {"earthquake_id": "nc75469871", "full_date": "2026-11-27", "time_utc": "5:18", "place_description": "10 km SE of Pinnacles, CA", "country_or_state": "CA", "latitude": 36.468334197998, "longitude": -121.070999145508, "latitude_band": "Temperate", "elevation_tier": "Mid-elevation (200-1000m)", "network_name": "USGS Northern California Seismic Network", "alert_level": "none", "magnitude_category": "Micro (<2.0)", "tsunami_hazard_level": "No Threat", "magnitude": 1.95, "depth_km": 7.23000001907349, "significance": 58, "felt_reports": 0, "tsunami_flag": 0, "condition_name": "Partly cloudy", "weather_severity": "Normal", "temperature_2m_c": 11.5, "apparent_temperature_c": 7, "relative_humidity_pct": 42, "precipitation_mm": 0, "wind_speed_10m_kmh": 15.7, "surface_pressure_hpa": 956.4, "seismic_energy_joules": 53088444.42}, {"earthquake_id": "aka2026xlzdcv", "full_date": "2026-11-27", "time_utc": "5:57", "place_description": "5 km W of Point MacKenzie, Alaska", "country_or_state": "Alaska", "latitude": 61.351, "longitude": -150.079, "latitude_band": "Temperate", "elevation_tier": "Lowland (<200m)", "network_name": "Alaska Earthquake Center", "alert_level": "none", "magnitude_category": "Micro (<2.0)", "tsunami_hazard_level": "No Threat", "magnitude": 1.9, "depth_km": 50.4, "significance": 56, "felt_reports": 0, "tsunami_flag": 0, "condition_name": "Overcast", "weather_severity": "Normal", "temperature_2m_c": -6.1, "apparent_temperature_c": -10.2, "relative_humidity_pct": 81, "precipitation_mm": 0, "wind_speed_10m_kmh": 6.7, "surface_pressure_hpa": 994.4, "seismic_energy_joules": 44668359.22}, {"earthquake_id": "aka2026xlyanl", "full_date": "2026-11-27", "time_utc": "5:24", "place_description": "93 km NW of Aleneva, Alaska", "country_or_state": "Alaska", "latitude": 58.56, "longitude": -154.184, "latitude_band": "Temperate", "elevation_tier": "Mid-elevation (200-1000m)", "network_name": "Alaska Earthquake Center", "alert_level": "none", "magnitude_category": "Micro (<2.0)", "tsunami_hazard_level": "No Threat", "magnitude": 1.9, "depth_km": 89.6, "significance": 56, "felt_reports": 0, "tsunami_flag": 0, "condition_name": "Fog", "weather_severity": "Moderate", "temperature_2m_c": -12.2, "apparent_temperature_c": -15.7, "relative_humidity_pct": 95, "precipitation_mm": 0, "wind_speed_10m_kmh": 0.6, "surface_pressure_hpa": 878.5, "seismic_energy_joules": 44668359.22}, {"earthquake_id": "nc75469891", "full_date": "2026-11-27", "time_utc": "6:38", "place_description": "2 km W of Bishop, CA", "country_or_state": "CA", "latitude": 37.367000579834, "longitude": -118.413330078125, "latitude_band": "Temperate", "elevation_tier": "Highland (1000-2500m)", "network_name": "USGS Northern California Seismic Network", "alert_level": "none", "magnitude_category": "Micro (<2.0)", "tsunami_hazard_level": "No Threat", "magnitude": 1.82, "depth_km": 0.569999992847443, "significance": 51, "felt_reports": 0, "tsunami_flag": 0, "condition_name": "Overcast", "weather_severity": "Normal", "temperature_2m_c": 6.8, "apparent_temperature_c": 2.3, "relative_humidity_pct": 26, "precipitation_mm": 0, "wind_speed_10m_kmh": 8, "surface_pressure_hpa": 873.6, "seismic_energy_joules": 33884415.61}, {"earthquake_id": "nc75469866", "full_date": "2026-11-27", "time_utc": "5:14", "place_description": "9 km SE of Pinnacles, CA", "country_or_state": "CA", "latitude": 36.4651679992676, "longitude": -121.079833984375, "latitude_band": "Temperate", "elevation_tier": "Mid-elevation (200-1000m)", "network_name": "USGS Northern California Seismic Network", "alert_level": "none", "magnitude_category": "Micro (<2.0)", "tsunami_hazard_level": "No Threat", "magnitude": 1.72, "depth_km": 6.94999980926514, "significance": 46, "felt_reports": 0, "tsunami_flag": 0, "condition_name": "Partly cloudy", "weather_severity": "Normal", "temperature_2m_c": 11.7, "apparent_temperature_c": 7.1, "relative_humidity_pct": 42, "precipitation_mm": 0, "wind_speed_10m_kmh": 15.7, "surface_pressure_hpa": 959, "seismic_energy_joules": 23988329.19}, {"earthquake_id": "aka2026xlymxf", "full_date": "2026-11-27", "time_utc": "5:38", "place_description": "39 km WSW of Anchor Point, Alaska", "country_or_state": "Alaska", "latitude": 59.643, "longitude": -152.484, "latitude_band": "Temperate", "elevation_tier": "Lowland (<200m)", "network_name": "Alaska Earthquake Center", "alert_level": "none", "magnitude_category": "Micro (<2.0)", "tsunami_hazard_level": "No Threat", "magnitude": 1.7, "depth_km": 72.6, "significance": 44, "felt_reports": 0, "tsunami_flag": 0, "condition_name": "Overcast", "weather_severity": "Normal", "temperature_2m_c": 1.1, "apparent_temperature_c": -3.3, "relative_humidity_pct": 77, "precipitation_mm": 0, "wind_speed_10m_kmh": 13.1, "surface_pressure_hpa": 999.6, "seismic_energy_joules": 22387211.39}, {"earthquake_id": "nc75469896", "full_date": "2026-11-27", "time_utc": "6:40", "place_description": "7 km NNW of Pinnacles, CA", "country_or_state": "CA", "latitude": 36.5848350524902, "longitude": -121.174331665039, "latitude_band": "Temperate", "elevation_tier": "Mid-elevation (200-1000m)", "network_name": "USGS Northern California Seismic Network", "alert_level": "none", "magnitude_category": "Micro (<2.0)", "tsunami_hazard_level": "No Threat", "magnitude": 1.67, "depth_km": 3.25, "significance": 43, "felt_reports": 0, "tsunami_flag": 0, "condition_name": "Partly cloudy", "weather_severity": "Normal", "temperature_2m_c": 12.2, "apparent_temperature_c": 8.3, "relative_humidity_pct": 49, "precipitation_mm": 0, "wind_speed_10m_kmh": 14.3, "surface_pressure_hpa": 982.9, "seismic_energy_joules": 20183663.64}, {"earthquake_id": "nc75469886", "full_date": "2026-11-27", "time_utc": "6:31", "place_description": "5 km NNW of The Geysers, CA", "country_or_state": "CA", "latitude": 38.818000793457, "longitude": -122.782836914062, "latitude_band": "Temperate", "elevation_tier": "Mid-elevation (200-1000m)", "network_name": "USGS Northern California Seismic Network", "alert_level": "none", "magnitude_category": "Micro (<2.0)", "tsunami_hazard_level": "No Threat", "magnitude": 1.54, "depth_km": 1.50999999046326, "significance": 36, "felt_reports": 0, "tsunami_flag": 0, "condition_name": "Overcast", "weather_severity": "Normal", "temperature_2m_c": 9.8, "apparent_temperature_c": 5.1, "relative_humidity_pct": 33, "precipitation_mm": 0, "wind_speed_10m_kmh": 12.9, "surface_pressure_hpa": 914.4, "seismic_energy_joules": 12882495.52}, {"earthquake_id": "nc75469876", "full_date": "2026-11-27", "time_utc": "5:27", "place_description": "5 km NNW of The Geysers, CA", "country_or_state": "CA", "latitude": 38.8191680908203, "longitude": -122.783500671387, "latitude_band": "Temperate", "elevation_tier": "Mid-elevation (200-1000m)", "network_name": "USGS Northern California Seismic Network", "alert_level": "none", "magnitude_category": "Micro (<2.0)", "tsunami_hazard_level": "No Threat", "magnitude": 1.08, "depth_km": 1.52999997138977, "significance": 18, "felt_reports": 0, "tsunami_flag": 0, "condition_name": "Overcast", "weather_severity": "Normal", "temperature_2m_c": 10, "apparent_temperature_c": 5.3, "relative_humidity_pct": 33, "precipitation_mm": 0, "wind_speed_10m_kmh": 12.9, "surface_pressure_hpa": 917.8, "seismic_energy_joules": 2630267.99}, {"earthquake_id": "ci41580688", "full_date": "2026-11-27", "time_utc": "5:31", "place_description": "16 km ESE of Little Lake, CA", "country_or_state": "CA", "latitude": 35.89467, "longitude": -117.74167, "latitude_band": "Temperate", "elevation_tier": "Mid-elevation (200-1000m)", "network_name": "California Institute of Technology (Caltech/SCEDC)", "alert_level": "none", "magnitude_category": "Micro (<2.0)", "tsunami_hazard_level": "No Threat", "magnitude": 0.92, "depth_km": 8.08, "significance": 13, "felt_reports": 0, "tsunami_flag": 0, "condition_name": "Clear sky", "weather_severity": "Normal", "temperature_2m_c": 9.4, "apparent_temperature_c": 5.8, "relative_humidity_pct": 32, "precipitation_mm": 0, "wind_speed_10m_kmh": 4.3, "surface_pressure_hpa": 931.1, "seismic_energy_joules": 1513561.25}, {"earthquake_id": "nc75469861", "full_date": "2026-11-27", "time_utc": "4:05", "place_description": "8 km NW of The Geysers, CA", "country_or_state": "CA", "latitude": 38.8278350830078, "longitude": -122.81600189209, "latitude_band": "Temperate", "elevation_tier": "Mid-elevation (200-1000m)", "network_name": "USGS Northern California Seismic Network", "alert_level": "none", "magnitude_category": "Micro (<2.0)", "tsunami_hazard_level": "No Threat", "magnitude": 0.72, "depth_km": 1.44000005722046, "significance": 8, "felt_reports": 0, "tsunami_flag": 0, "condition_name": "Overcast", "weather_severity": "Normal", "temperature_2m_c": 12.4, "apparent_temperature_c": 7, "relative_humidity_pct": 36, "precipitation_mm": 0, "wind_speed_10m_kmh": 20.8, "surface_pressure_hpa": 952.5, "seismic_energy_joules": 758577.58}, {"earthquake_id": "aka2026xmamem", "full_date": "2026-11-27", "time_utc": "6:37", "place_description": "86 km NW of Karluk, Alaska", "country_or_state": "Alaska", "latitude": 58.174, "longitude": -155.368, "latitude_band": "Temperate", "elevation_tier": "Highland (1000-2500m)", "network_name": "Alaska Earthquake Center", "alert_level": "none", "magnitude_category": "Micro (<2.0)", "tsunami_hazard_level": "No Threat", "magnitude": 0.7, "depth_km": 5, "significance": 8, "felt_reports": 0, "tsunami_flag": 0, "condition_name": "Fog", "weather_severity": "Moderate", "temperature_2m_c": -9.8, "apparent_temperature_c": -14.7, "relative_humidity_pct": 96, "precipitation_mm": 0, "wind_speed_10m_kmh": 11.1, "surface_pressure_hpa": 839.6, "seismic_energy_joules": 707945.78}, {"earthquake_id": "aka2026xlzjxr", "full_date": "2026-11-27", "time_utc": "6:04", "place_description": "47 km NE of Pedro Bay, Alaska", "country_or_state": "Alaska", "latitude": 60.03, "longitude": -153.407, "latitude_band": "Temperate", "elevation_tier": "Highland (1000-2500m)", "network_name": "Alaska Earthquake Center", "alert_level": "none", "magnitude_category": "Micro (<2.0)", "tsunami_hazard_level": "No Threat", "magnitude": 0.6, "depth_km": 5, "significance": 6, "felt_reports": 0, "tsunami_flag": 0, "condition_name": "Partly cloudy", "weather_severity": "Normal", "temperature_2m_c": -13.9, "apparent_temperature_c": -18.3, "relative_humidity_pct": 68, "precipitation_mm": 0, "wind_speed_10m_kmh": 4.2, "surface_pressure_hpa": 855, "seismic_energy_joules": 501187.23}], "regional_summary": [{"region": "CA", "year": 2026, "month_name": "November", "total_events": 8, "avg_magnitude": 1.43, "max_magnitude": 1.95, "avg_depth_km": 3.82, "avg_temperature_c": 10.5, "avg_wind_speed_kmh": 13.1, "total_tsunami_alerts": 0}, {"region": "Alaska", "year": 2026, "month_name": "November", "total_events": 6, "avg_magnitude": 1.48, "max_magnitude": 2.1, "avg_depth_km": 37.47, "avg_temperature_c": -9.0, "avg_wind_speed_kmh": 7.4, "total_tsunami_alerts": 0}, {"region": "Chile", "year": 2026, "month_name": "November", "total_events": 1, "avg_magnitude": 5.0, "max_magnitude": 5.0, "avg_depth_km": 10.0, "avg_temperature_c": 12.1, "avg_wind_speed_kmh": 31.9, "total_tsunami_alerts": 0}, {"region": "Indonesia", "year": 2026, "month_name": "November", "total_events": 1, "avg_magnitude": 4.6, "max_magnitude": 4.6, "avg_depth_km": 42.54, "avg_temperature_c": 29.2, "avg_wind_speed_kmh": 17.7, "total_tsunami_alerts": 0}, {"region": "Puerto Rico", "year": 2026, "month_name": "November", "total_events": 1, "avg_magnitude": 2.1, "max_magnitude": 2.1, "avg_depth_km": 15.43, "avg_temperature_c": 26.9, "avg_wind_speed_kmh": 11.4, "total_tsunami_alerts": 0}], "high_significance": [{"earthquake_id": "us6000udua", "full_date": "2026-11-27", "time_utc": "4:44", "place_description": "Off the coast of Aisen, Chile", "magnitude_category": "Moderate (5.0-5.9)", "magnitude": 5, "significance": 385, "weather_condition": "Overcast", "temperature_2m_c": 12.1, "wind_speed_10m_kmh": 31.9, "tsunami_hazard_level": "No Threat"}, {"earthquake_id": "us6000udu6", "full_date": "2026-11-27", "time_utc": "4:17", "place_description": "155 km WNW of Tobelo, Indonesia", "magnitude_category": "Light (4.0-4.9)", "magnitude": 4.6, "significance": 326, "weather_condition": "Clear sky", "temperature_2m_c": 29.2, "wind_speed_10m_kmh": 17.7, "tsunami_hazard_level": "No Threat"}]};
+    const facts = data.facts || [];
+
+    // Helper: Badge colors
+    function getMagBadge(mag) {
+      if (mag >= 5.0) return '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">' + mag.toFixed(1) + '</span>';
+      if (mag >= 3.0) return '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">' + mag.toFixed(1) + '</span>';
+      return '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">' + mag.toFixed(1) + '</span>';
+    }
+
+    // Populate Regional Bar Distribution
+    function renderRegional() {
+      const container = document.getElementById('regional-bars');
+      container.innerHTML = '';
+      const summary = data.regional_summary || [];
+      const maxCount = Math.max(...summary.map(s => s.total_events), 1);
+
+      summary.slice(0, 5).forEach(s => {
+        const pct = Math.round((s.total_events / maxCount) * 100);
+        container.innerHTML += `
+          <div>
+            <div class="flex justify-between text-xs text-slate-300 mb-1">
+              <span class="font-medium">${s.region || 'Offshore'}</span>
+              <span class="text-slate-400">${s.total_events} events (avg ${s.avg_magnitude}M, ${s.avg_temperature_c || 'N/A'}°C)</span>
+            </div>
+            <div class="w-full bg-slate-800 rounded-full h-2">
+              <div class="bg-sky-500 h-2 rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    // Populate Magnitude Breakdown
+    function renderMagTiers() {
+      const container = document.getElementById('mag-bars');
+      container.innerHTML = '';
+      const counts = {};
+      facts.forEach(f => {
+        const cat = f.magnitude_category.split(' ')[0];
+        counts[cat] = (counts[cat] || 0) + 1;
+      });
+
+      const total = facts.length || 1;
+      const tiers = [
+        { label: 'Micro (<2.0)', key: 'Micro', color: 'bg-emerald-500' },
+        { label: 'Minor (2.0-3.9)', key: 'Minor', color: 'bg-teal-500' },
+        { label: 'Light (4.0-4.9)', key: 'Light', color: 'bg-amber-500' },
+        { label: 'Moderate (5.0-5.9)', key: 'Moderate', color: 'bg-orange-500' },
+        { label: 'Strong / Major (6.0+)', key: 'Strong', color: 'bg-rose-500' }
+      ];
+
+      tiers.forEach(t => {
+        const count = counts[t.key] || 0;
+        const pct = Math.round((count / total) * 100);
+        container.innerHTML += `
+          <div>
+            <div class="flex justify-between text-xs text-slate-300 mb-1">
+              <span class="font-medium">${t.label}</span>
+              <span class="text-slate-400">${count} (${pct}%)</span>
+            </div>
+            <div class="w-full bg-slate-800 rounded-full h-2">
+              <div class="${t.color} h-2 rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    // Populate Weather Conditions
+    function renderWeather() {
+      const container = document.getElementById('weather-bars');
+      container.innerHTML = '';
+      const counts = {};
+      facts.forEach(f => {
+        const cond = f.condition_name || 'Clear';
+        counts[cond] = (counts[cond] || 0) + 1;
+      });
+
+      const total = facts.length || 1;
+      Object.keys(counts).slice(0, 5).forEach(cond => {
+        const count = counts[cond];
+        const pct = Math.round((count / total) * 100);
+        container.innerHTML += `
+          <div>
+            <div class="flex justify-between text-xs text-slate-300 mb-1">
+              <span class="font-medium">${cond}</span>
+              <span class="text-slate-400">${count} locations (${pct}%)</span>
+            </div>
+            <div class="w-full bg-slate-800 rounded-full h-2">
+              <div class="bg-indigo-500 h-2 rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    // Render Table
+    function renderTable() {
+      const search = (document.getElementById('search-input').value || '').toLowerCase();
+      const filterCat = document.getElementById('filter-category').value;
+      const tbody = document.getElementById('table-body');
+      tbody.innerHTML = '';
+
+      const filtered = facts.filter(f => {
+        const matchesSearch = !search || 
+          f.earthquake_id.toLowerCase().includes(search) ||
+          f.place_description.toLowerCase().includes(search) ||
+          f.country_or_state.toLowerCase().includes(search) ||
+          (f.condition_name && f.condition_name.toLowerCase().includes(search));
+        
+        const matchesCat = (filterCat === 'ALL') || f.magnitude_category.includes(filterCat);
+        return matchesSearch && matchesCat;
+      });
+
+      filtered.forEach(f => {
+        const temp = f.temperature_2m_c !== null ? `${f.temperature_2m_c} °C` : 'N/A';
+        const wind = f.wind_speed_10m_kmh !== null ? `${f.wind_speed_10m_kmh} km/h` : 'N/A';
+        const energy = f.seismic_energy_joules ? Number(f.seismic_energy_joules).toExponential(2) : '0';
+
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-800/50 transition">
+            <td class="py-2 px-3 font-mono text-sky-400">${f.earthquake_id}</td>
+            <td class="py-2 px-3 text-slate-400">${f.full_date} ${f.time_utc}</td>
+            <td class="py-2 px-3">
+              <div class="font-medium text-slate-200">${f.place_description}</div>
+              <div class="text-[10px] text-slate-500">${f.country_or_state} &bull; ${f.latitude_band} zone</div>
+            </td>
+            <td class="py-2 px-3 text-right">${getMagBadge(f.magnitude)}</td>
+            <td class="py-2 px-3 text-right font-mono text-slate-400">${f.depth_km.toFixed(1)}</td>
+            <td class="py-2 px-3">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                <span>${f.condition_name || 'Clear'}</span>
+              </span>
+            </td>
+            <td class="py-2 px-3 text-right font-mono ${f.temperature_2m_c < 0 ? 'text-cyan-400' : 'text-slate-300'}">${temp}</td>
+            <td class="py-2 px-3 text-right font-mono text-slate-400">${wind}</td>
+            <td class="py-2 px-3 text-right font-mono text-rose-400">${energy}</td>
+          </tr>
+        `;
+      });
+
+      document.getElementById('record-count-indicator').textContent = `Displaying ${filtered.length} of ${facts.length} total events`;
+    }
+
+    // Event listeners
+    document.getElementById('search-input').addEventListener('input', renderTable);
+    document.getElementById('filter-category').addEventListener('change', renderTable);
+
+    // Initial render
+    renderRegional();
+    renderMagTiers();
+    renderWeather();
+    renderTable();
+  </script>
+</body>
+</html>
