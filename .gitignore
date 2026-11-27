@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+
+# Database files
+data/*.db
+data/test_*.db
+
+# OS & IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Keep landing zone samples
+!landing_zone/sample_earthquake_weather_raw.json
