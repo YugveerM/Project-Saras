@@ -140,7 +140,20 @@ Transform normalized data into Star Schema facts and dimensions:
 python3 src/transform_star.py
 ```
 
-### 5. Run Automated Tests
+### 5. Launch Interactive Analytical Dashboard
+Generate and launch the interactive visual reporting dashboard:
+```bash
+# Generate the standalone HTML report:
+python3 src/dashboard.py
+
+# Open directly in browser:
+open docs/dashboard.html
+
+# Or launch local dashboard server on http://localhost:8050:
+python3 src/dashboard.py --serve
+```
+
+### 6. Run Automated Tests
 Execute the full test suite verifying all pipeline components:
 ```bash
 python3 -m unittest discover -s tests -v
