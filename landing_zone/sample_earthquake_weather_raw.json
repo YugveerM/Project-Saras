@@ -1,396 +1,64 @@
 {
   "metadata": {
-    "batch_id": "20261127_063837",
-    "ingested_at_utc": "2026-11-27T06:38:37.552396+00:00",
+    "batch_id": "20261129_101559",
+    "ingested_at_utc": "2026-11-29T10:15:59.440187+00:00",
     "feed_source": "all_day",
-    "total_earthquakes_found": 203,
+    "total_earthquakes_found": 301,
     "processed_earthquakes_count": 15,
     "weather_lookups_successful": 15
   },
   "records": [
     {
       "ingestion_metadata": {
-        "batch_id": "20261127_063837",
-        "ingested_at": "2026-11-27T06:38:37.552396+00:00",
+        "batch_id": "20261129_101559",
+        "ingested_at": "2026-11-29T10:15:59.440187+00:00",
         "data_source_usgs": "USGS Earthquake Hazards Program",
         "data_source_weather": "Open-Meteo Weather Forecast API",
         "pipeline_track": "Track A - Earthquake & Weather Alerts (Geospatial)"
       },
       "earthquake": {
-        "id": "aka2026xmamem",
+        "id": "ci41582488",
         "properties": {
-          "mag": 0.7,
-          "place": "86 km NW of Karluk, Alaska",
-          "time": 1795761448656,
-          "updated": 1795761487857,
+          "mag": 1.64,
+          "place": "7 km WSW of Hermosa Beach, CA",
+          "time": 1795947158690,
+          "updated": 1795947332748,
           "tz": null,
-          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xmamem",
-          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/aka2026xmamem.geojson",
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582488",
+          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/ci41582488.geojson",
           "felt": null,
           "cdi": null,
           "mmi": null,
           "alert": null,
           "status": "automatic",
           "tsunami": 0,
-          "sig": 8,
-          "net": "ak",
-          "code": "a2026xmamem",
-          "ids": ",aka2026xmamem,",
-          "sources": ",ak,",
-          "types": ",origin,phase-data,",
-          "nst": 9,
-          "dmin": 0,
-          "rms": 0.2,
-          "gap": 124,
+          "sig": 41,
+          "net": "ci",
+          "code": "41582488",
+          "ids": ",ci41582488,",
+          "sources": ",ci,",
+          "types": ",nearby-cities,origin,phase-data,scitech-link,",
+          "nst": 17,
+          "dmin": 0.09687,
+          "rms": 0.200000003,
+          "gap": 190,
           "magType": "ml",
           "type": "earthquake",
-          "title": "M 0.7 - 86 km NW of Karluk, Alaska"
+          "title": "M 1.6 - 7 km WSW of Hermosa Beach, CA"
         },
         "geometry": {
           "type": "Point",
           "coordinates": {
-            "longitude": -155.368,
-            "latitude": 58.174,
-            "depth_km": 5
+            "longitude": -118.467,
+            "latitude": 33.82516,
+            "depth_km": 16.29
           }
         }
       },
       "weather": {
-        "latitude": 58.17223,
-        "longitude": -155.38292,
-        "generationtime_ms": 13.915777206420898,
-        "utc_offset_seconds": 0,
-        "timezone": "GMT",
-        "timezone_abbreviation": "GMT",
-        "elevation": 1347.0,
-        "current_units": {
-          "time": "iso8601",
-          "interval": "seconds",
-          "temperature_2m": "\u00b0C",
-          "relative_humidity_2m": "%",
-          "apparent_temperature": "\u00b0C",
-          "precipitation": "mm",
-          "rain": "mm",
-          "weather_code": "wmo code",
-          "wind_speed_10m": "km/h",
-          "wind_direction_10m": "\u00b0",
-          "surface_pressure": "hPa"
-        },
-        "current": {
-          "time": "2026-11-27T06:30",
-          "interval": 900,
-          "temperature_2m": -10.9,
-          "relative_humidity_2m": 95,
-          "apparent_temperature": -15.7,
-          "precipitation": 0.0,
-          "rain": 0.0,
-          "weather_code": 45,
-          "wind_speed_10m": 10.1,
-          "wind_direction_10m": 117,
-          "surface_pressure": 839.5
-        }
-      }
-    },
-    {
-      "ingestion_metadata": {
-        "batch_id": "20261127_063837",
-        "ingested_at": "2026-11-27T06:38:37.552396+00:00",
-        "data_source_usgs": "USGS Earthquake Hazards Program",
-        "data_source_weather": "Open-Meteo Weather Forecast API",
-        "pipeline_track": "Track A - Earthquake & Weather Alerts (Geospatial)"
-      },
-      "earthquake": {
-        "id": "nc75469886",
-        "properties": {
-          "mag": 1.54,
-          "place": "5 km NNW of The Geysers, CA",
-          "time": 1795761111190,
-          "updated": 1795761207040,
-          "tz": null,
-          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75469886",
-          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/nc75469886.geojson",
-          "felt": null,
-          "cdi": null,
-          "mmi": null,
-          "alert": null,
-          "status": "automatic",
-          "tsunami": 0,
-          "sig": 36,
-          "net": "nc",
-          "code": "75469886",
-          "ids": ",nc75469886,",
-          "sources": ",nc,",
-          "types": ",nearby-cities,origin,phase-data,",
-          "nst": 12,
-          "dmin": 0.01397,
-          "rms": 0.01,
-          "gap": 98,
-          "magType": "md",
-          "type": "earthquake",
-          "title": "M 1.5 - 5 km NNW of The Geysers, CA"
-        },
-        "geometry": {
-          "type": "Point",
-          "coordinates": {
-            "longitude": -122.782836914062,
-            "latitude": 38.818000793457,
-            "depth_km": 1.50999999046326
-          }
-        }
-      },
-      "weather": {
-        "latitude": 38.82852,
-        "longitude": -122.7925,
-        "generationtime_ms": 0.21517276763916016,
-        "utc_offset_seconds": 0,
-        "timezone": "GMT",
-        "timezone_abbreviation": "GMT",
-        "elevation": 938.0,
-        "current_units": {
-          "time": "iso8601",
-          "interval": "seconds",
-          "temperature_2m": "\u00b0C",
-          "relative_humidity_2m": "%",
-          "apparent_temperature": "\u00b0C",
-          "precipitation": "mm",
-          "rain": "mm",
-          "weather_code": "wmo code",
-          "wind_speed_10m": "km/h",
-          "wind_direction_10m": "\u00b0",
-          "surface_pressure": "hPa"
-        },
-        "current": {
-          "time": "2026-11-27T06:30",
-          "interval": 900,
-          "temperature_2m": 9.6,
-          "relative_humidity_2m": 34,
-          "apparent_temperature": 4.8,
-          "precipitation": 0.0,
-          "rain": 0.0,
-          "weather_code": 3,
-          "wind_speed_10m": 13.6,
-          "wind_direction_10m": 64,
-          "surface_pressure": 914.4
-        }
-      }
-    },
-    {
-      "ingestion_metadata": {
-        "batch_id": "20261127_063837",
-        "ingested_at": "2026-11-27T06:38:37.552396+00:00",
-        "data_source_usgs": "USGS Earthquake Hazards Program",
-        "data_source_weather": "Open-Meteo Weather Forecast API",
-        "pipeline_track": "Track A - Earthquake & Weather Alerts (Geospatial)"
-      },
-      "earthquake": {
-        "id": "aka2026xlzjxr",
-        "properties": {
-          "mag": 0.6,
-          "place": "47 km NE of Pedro Bay, Alaska",
-          "time": 1795759492517,
-          "updated": 1795759664814,
-          "tz": null,
-          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xlzjxr",
-          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/aka2026xlzjxr.geojson",
-          "felt": null,
-          "cdi": null,
-          "mmi": null,
-          "alert": null,
-          "status": "automatic",
-          "tsunami": 0,
-          "sig": 6,
-          "net": "ak",
-          "code": "a2026xlzjxr",
-          "ids": ",aka2026xlzjxr,",
-          "sources": ",ak,",
-          "types": ",origin,phase-data,",
-          "nst": 6,
-          "dmin": 0.1,
-          "rms": 0.6,
-          "gap": 278,
-          "magType": "ml",
-          "type": "earthquake",
-          "title": "M 0.6 - 47 km NE of Pedro Bay, Alaska"
-        },
-        "geometry": {
-          "type": "Point",
-          "coordinates": {
-            "longitude": -153.407,
-            "latitude": 60.03,
-            "depth_km": 5
-          }
-        }
-      },
-      "weather": {
-        "latitude": 60.070297,
-        "longitude": -153.41861,
-        "generationtime_ms": 0.18167495727539062,
-        "utc_offset_seconds": 0,
-        "timezone": "GMT",
-        "timezone_abbreviation": "GMT",
-        "elevation": 1195.0,
-        "current_units": {
-          "time": "iso8601",
-          "interval": "seconds",
-          "temperature_2m": "\u00b0C",
-          "relative_humidity_2m": "%",
-          "apparent_temperature": "\u00b0C",
-          "precipitation": "mm",
-          "rain": "mm",
-          "weather_code": "wmo code",
-          "wind_speed_10m": "km/h",
-          "wind_direction_10m": "\u00b0",
-          "surface_pressure": "hPa"
-        },
-        "current": {
-          "time": "2026-11-27T06:30",
-          "interval": 900,
-          "temperature_2m": -14.2,
-          "relative_humidity_2m": 66,
-          "apparent_temperature": -18.6,
-          "precipitation": 0.0,
-          "rain": 0.0,
-          "weather_code": 3,
-          "wind_speed_10m": 4.1,
-          "wind_direction_10m": 77,
-          "surface_pressure": 855.0
-        }
-      }
-    },
-    {
-      "ingestion_metadata": {
-        "batch_id": "20261127_063837",
-        "ingested_at": "2026-11-27T06:38:37.552396+00:00",
-        "data_source_usgs": "USGS Earthquake Hazards Program",
-        "data_source_weather": "Open-Meteo Weather Forecast API",
-        "pipeline_track": "Track A - Earthquake & Weather Alerts (Geospatial)"
-      },
-      "earthquake": {
-        "id": "aka2026xlzdcv",
-        "properties": {
-          "mag": 1.9,
-          "place": "5 km W of Point MacKenzie, Alaska",
-          "time": 1795759023291,
-          "updated": 1795759223985,
-          "tz": null,
-          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xlzdcv",
-          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/aka2026xlzdcv.geojson",
-          "felt": null,
-          "cdi": null,
-          "mmi": null,
-          "alert": null,
-          "status": "automatic",
-          "tsunami": 0,
-          "sig": 56,
-          "net": "ak",
-          "code": "a2026xlzdcv",
-          "ids": ",aka2026xlzdcv,",
-          "sources": ",ak,",
-          "types": ",origin,phase-data,",
-          "nst": 34,
-          "dmin": 0.3,
-          "rms": 0.8,
-          "gap": 46,
-          "magType": "ml",
-          "type": "earthquake",
-          "title": "M 1.9 - 5 km W of Point MacKenzie, Alaska"
-        },
-        "geometry": {
-          "type": "Point",
-          "coordinates": {
-            "longitude": -150.079,
-            "latitude": 61.351,
-            "depth_km": 50.4
-          }
-        }
-      },
-      "weather": {
-        "latitude": 61.335674,
-        "longitude": -150.07281,
-        "generationtime_ms": 10.083794593811035,
-        "utc_offset_seconds": 0,
-        "timezone": "GMT",
-        "timezone_abbreviation": "GMT",
-        "elevation": 44.0,
-        "current_units": {
-          "time": "iso8601",
-          "interval": "seconds",
-          "temperature_2m": "\u00b0C",
-          "relative_humidity_2m": "%",
-          "apparent_temperature": "\u00b0C",
-          "precipitation": "mm",
-          "rain": "mm",
-          "weather_code": "wmo code",
-          "wind_speed_10m": "km/h",
-          "wind_direction_10m": "\u00b0",
-          "surface_pressure": "hPa"
-        },
-        "current": {
-          "time": "2026-11-27T06:30",
-          "interval": 900,
-          "temperature_2m": -6.5,
-          "relative_humidity_2m": 74,
-          "apparent_temperature": -10.5,
-          "precipitation": 0.0,
-          "rain": 0.0,
-          "weather_code": 3,
-          "wind_speed_10m": 5.2,
-          "wind_direction_10m": 4,
-          "surface_pressure": 994.6
-        }
-      }
-    },
-    {
-      "ingestion_metadata": {
-        "batch_id": "20261127_063837",
-        "ingested_at": "2026-11-27T06:38:37.552396+00:00",
-        "data_source_usgs": "USGS Earthquake Hazards Program",
-        "data_source_weather": "Open-Meteo Weather Forecast API",
-        "pipeline_track": "Track A - Earthquake & Weather Alerts (Geospatial)"
-      },
-      "earthquake": {
-        "id": "aka2026xlymxf",
-        "properties": {
-          "mag": 1.7,
-          "place": "39 km WSW of Anchor Point, Alaska",
-          "time": 1795757905458,
-          "updated": 1795757974775,
-          "tz": null,
-          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xlymxf",
-          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/aka2026xlymxf.geojson",
-          "felt": null,
-          "cdi": null,
-          "mmi": null,
-          "alert": null,
-          "status": "automatic",
-          "tsunami": 0,
-          "sig": 44,
-          "net": "ak",
-          "code": "a2026xlymxf",
-          "ids": ",aka2026xlymxf,",
-          "sources": ",ak,",
-          "types": ",origin,phase-data,",
-          "nst": 33,
-          "dmin": 0.3,
-          "rms": 0.5,
-          "gap": 96,
-          "magType": "ml",
-          "type": "earthquake",
-          "title": "M 1.7 - 39 km WSW of Anchor Point, Alaska"
-        },
-        "geometry": {
-          "type": "Point",
-          "coordinates": {
-            "longitude": -152.484,
-            "latitude": 59.643,
-            "depth_km": 72.6
-          }
-        }
-      },
-      "weather": {
-        "latitude": 59.648506,
-        "longitude": -152.54587,
-        "generationtime_ms": 0.14770030975341797,
+        "latitude": 33.82244,
+        "longitude": -118.46768,
+        "generationtime_ms": 0.3185272216796875,
         "utc_offset_seconds": 0,
         "timezone": "GMT",
         "timezone_abbreviation": "GMT",
@@ -409,75 +77,75 @@
           "surface_pressure": "hPa"
         },
         "current": {
-          "time": "2026-11-27T06:30",
+          "time": "2026-11-29T10:15",
           "interval": 900,
-          "temperature_2m": 0.9,
-          "relative_humidity_2m": 78,
-          "apparent_temperature": -3.7,
+          "temperature_2m": 18.8,
+          "relative_humidity_2m": 79,
+          "apparent_temperature": 18.8,
           "precipitation": 0.0,
           "rain": 0.0,
           "weather_code": 3,
-          "wind_speed_10m": 14.6,
-          "wind_direction_10m": 51,
-          "surface_pressure": 999.7
+          "wind_speed_10m": 11.0,
+          "wind_direction_10m": 66,
+          "surface_pressure": 1014.3
         }
       }
     },
     {
       "ingestion_metadata": {
-        "batch_id": "20261127_063837",
-        "ingested_at": "2026-11-27T06:38:37.552396+00:00",
+        "batch_id": "20261129_101559",
+        "ingested_at": "2026-11-29T10:15:59.440187+00:00",
         "data_source_usgs": "USGS Earthquake Hazards Program",
         "data_source_weather": "Open-Meteo Weather Forecast API",
         "pipeline_track": "Track A - Earthquake & Weather Alerts (Geospatial)"
       },
       "earthquake": {
-        "id": "ci41580688",
+        "id": "ci41582480",
         "properties": {
-          "mag": 0.92,
-          "place": "16 km ESE of Little Lake, CA",
-          "time": 1795757469450,
-          "updated": 1795757669278,
+          "mag": 2.45,
+          "place": "6 km WSW of Manhattan Beach, CA",
+          "time": 1795946036640,
+          "updated": 1795947314732,
           "tz": null,
-          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41580688",
-          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/ci41580688.geojson",
-          "felt": null,
-          "cdi": null,
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582480",
+          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/ci41582480.geojson",
+          "felt": 13,
+          "cdi": 3.1,
           "mmi": null,
           "alert": null,
           "status": "automatic",
           "tsunami": 0,
-          "sig": 13,
+          "sig": 96,
           "net": "ci",
-          "code": "41580688",
-          "ids": ",ci41580688,",
+          "code": "41582480",
+          "ids": ",ci41582480,",
           "sources": ",ci,",
-          "types": ",nearby-cities,origin,phase-data,",
-          "nst": 24,
-          "dmin": 0.0824,
-          "rms": 0.1,
-          "gap": 39,
+          "types": ",dyfi,focal-mechanism,nearby-cities,origin,phase-data,scitech-link,",
+          "nst": 117,
+          "dmin": 0.09534,
+          "rms": 0.27,
+          "gap": 113,
           "magType": "ml",
           "type": "earthquake",
-          "title": "M 0.9 - 16 km ESE of Little Lake, CA"
+          "title": "M 2.5 - 6 km WSW of Manhattan Beach, CA"
         },
         "geometry": {
           "type": "Point",
           "coordinates": {
-            "longitude": -117.74167,
-            "latitude": 35.89467,
-            "depth_km": 8.08
+            "longitude": -118.46867,
+            "latitude": 33.85367,
+            "depth_km": 12.39
           }
         }
       },
       "weather": {
-        "latitude": 35.89315,
-        "longitude": -117.729675,
-        "generationtime_ms": 16.140222549438477,
+        "latitude": 33.84863,
+        "longitude": -118.47499,
+        "generationtime_ms": 0.1741647720336914,
         "utc_offset_seconds": 0,
         "timezone": "GMT",
         "timezone_abbreviation": "GMT",
-        "elevation": 752.0,
+        "elevation": 0.0,
         "current_units": {
           "time": "iso8601",
           "interval": "seconds",
@@ -492,38 +160,785 @@
           "surface_pressure": "hPa"
         },
         "current": {
-          "time": "2026-11-27T06:30",
+          "time": "2026-11-29T10:15",
           "interval": 900,
-          "temperature_2m": 9.1,
-          "relative_humidity_2m": 32,
-          "apparent_temperature": 5.3,
+          "temperature_2m": 18.5,
+          "relative_humidity_2m": 74,
+          "apparent_temperature": 18.1,
+          "precipitation": 0.0,
+          "rain": 0.0,
+          "weather_code": 3,
+          "wind_speed_10m": 11.3,
+          "wind_direction_10m": 68,
+          "surface_pressure": 1014.3
+        }
+      }
+    },
+    {
+      "ingestion_metadata": {
+        "batch_id": "20261129_101559",
+        "ingested_at": "2026-11-29T10:15:59.440187+00:00",
+        "data_source_usgs": "USGS Earthquake Hazards Program",
+        "data_source_weather": "Open-Meteo Weather Forecast API",
+        "pipeline_track": "Track A - Earthquake & Weather Alerts (Geospatial)"
+      },
+      "earthquake": {
+        "id": "nc75471326",
+        "properties": {
+          "mag": 0.72,
+          "place": "5 km NW of The Geysers, CA",
+          "time": 1795945375710,
+          "updated": 1795945471579,
+          "tz": null,
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75471326",
+          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/nc75471326.geojson",
+          "felt": null,
+          "cdi": null,
+          "mmi": null,
+          "alert": null,
+          "status": "automatic",
+          "tsunami": 0,
+          "sig": 8,
+          "net": "nc",
+          "code": "75471326",
+          "ids": ",nc75471326,",
+          "sources": ",nc,",
+          "types": ",nearby-cities,origin,phase-data,",
+          "nst": 11,
+          "dmin": 0.005185,
+          "rms": 0.02,
+          "gap": 97,
+          "magType": "md",
+          "type": "earthquake",
+          "title": "M 0.7 - 5 km NW of The Geysers, CA"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": {
+            "longitude": -122.793663024902,
+            "latitude": 38.8129997253418,
+            "depth_km": 3.80999994277954
+          }
+        }
+      },
+      "weather": {
+        "latitude": 38.80255,
+        "longitude": -122.78312,
+        "generationtime_ms": 0.27060508728027344,
+        "utc_offset_seconds": 0,
+        "timezone": "GMT",
+        "timezone_abbreviation": "GMT",
+        "elevation": 985.0,
+        "current_units": {
+          "time": "iso8601",
+          "interval": "seconds",
+          "temperature_2m": "\u00b0C",
+          "relative_humidity_2m": "%",
+          "apparent_temperature": "\u00b0C",
+          "precipitation": "mm",
+          "rain": "mm",
+          "weather_code": "wmo code",
+          "wind_speed_10m": "km/h",
+          "wind_direction_10m": "\u00b0",
+          "surface_pressure": "hPa"
+        },
+        "current": {
+          "time": "2026-11-29T10:15",
+          "interval": 900,
+          "temperature_2m": 7.5,
+          "relative_humidity_2m": 96,
+          "apparent_temperature": 4.5,
+          "precipitation": 0.0,
+          "rain": 0.0,
+          "weather_code": 45,
+          "wind_speed_10m": 15.3,
+          "wind_direction_10m": 138,
+          "surface_pressure": 897.1
+        }
+      }
+    },
+    {
+      "ingestion_metadata": {
+        "batch_id": "20261129_101559",
+        "ingested_at": "2026-11-29T10:15:59.440187+00:00",
+        "data_source_usgs": "USGS Earthquake Hazards Program",
+        "data_source_weather": "Open-Meteo Weather Forecast API",
+        "pipeline_track": "Track A - Earthquake & Weather Alerts (Geospatial)"
+      },
+      "earthquake": {
+        "id": "ci41582472",
+        "properties": {
+          "mag": 1.76,
+          "place": "9 km WSW of Manhattan Beach, CA",
+          "time": 1795945202900,
+          "updated": 1795945414067,
+          "tz": null,
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582472",
+          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/ci41582472.geojson",
+          "felt": null,
+          "cdi": null,
+          "mmi": null,
+          "alert": null,
+          "status": "automatic",
+          "tsunami": 0,
+          "sig": 48,
+          "net": "ci",
+          "code": "41582472",
+          "ids": ",ci41582472,",
+          "sources": ",ci,",
+          "types": ",nearby-cities,origin,phase-data,scitech-link,",
+          "nst": 43,
+          "dmin": 0.112,
+          "rms": 0.22,
+          "gap": 157,
+          "magType": "ml",
+          "type": "earthquake",
+          "title": "M 1.8 - 9 km WSW of Manhattan Beach, CA"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": {
+            "longitude": -118.49317,
+            "latitude": 33.84583,
+            "depth_km": 14.27
+          }
+        }
+      },
+      "weather": {
+        "latitude": 33.842552,
+        "longitude": -118.50653,
+        "generationtime_ms": 0.25069713592529297,
+        "utc_offset_seconds": 0,
+        "timezone": "GMT",
+        "timezone_abbreviation": "GMT",
+        "elevation": 0.0,
+        "current_units": {
+          "time": "iso8601",
+          "interval": "seconds",
+          "temperature_2m": "\u00b0C",
+          "relative_humidity_2m": "%",
+          "apparent_temperature": "\u00b0C",
+          "precipitation": "mm",
+          "rain": "mm",
+          "weather_code": "wmo code",
+          "wind_speed_10m": "km/h",
+          "wind_direction_10m": "\u00b0",
+          "surface_pressure": "hPa"
+        },
+        "current": {
+          "time": "2026-11-29T10:15",
+          "interval": 900,
+          "temperature_2m": 18.8,
+          "relative_humidity_2m": 75,
+          "apparent_temperature": 18.6,
+          "precipitation": 0.0,
+          "rain": 0.0,
+          "weather_code": 3,
+          "wind_speed_10m": 10.7,
+          "wind_direction_10m": 63,
+          "surface_pressure": 1014.3
+        }
+      }
+    },
+    {
+      "ingestion_metadata": {
+        "batch_id": "20261129_101559",
+        "ingested_at": "2026-11-29T10:15:59.440187+00:00",
+        "data_source_usgs": "USGS Earthquake Hazards Program",
+        "data_source_weather": "Open-Meteo Weather Forecast API",
+        "pipeline_track": "Track A - Earthquake & Weather Alerts (Geospatial)"
+      },
+      "earthquake": {
+        "id": "ci41582464",
+        "properties": {
+          "mag": 1.49,
+          "place": "6 km WSW of Hermosa Beach, CA",
+          "time": 1795945190560,
+          "updated": 1795945413063,
+          "tz": null,
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582464",
+          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/ci41582464.geojson",
+          "felt": null,
+          "cdi": null,
+          "mmi": null,
+          "alert": null,
+          "status": "automatic",
+          "tsunami": 0,
+          "sig": 34,
+          "net": "ci",
+          "code": "41582464",
+          "ids": ",ci41582464,",
+          "sources": ",ci,",
+          "types": ",nearby-cities,origin,phase-data,scitech-link,",
+          "nst": 48,
+          "dmin": 0.1005,
+          "rms": 0.26,
+          "gap": 123,
+          "magType": "ml",
+          "type": "earthquake",
+          "title": "M 1.5 - 6 km WSW of Hermosa Beach, CA"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": {
+            "longitude": -118.457,
+            "latitude": 33.84433,
+            "depth_km": 14.39
+          }
+        }
+      },
+      "weather": {
+        "latitude": 33.85471,
+        "longitude": -118.44344,
+        "generationtime_ms": 0.5279779434204102,
+        "utc_offset_seconds": 0,
+        "timezone": "GMT",
+        "timezone_abbreviation": "GMT",
+        "elevation": 0.0,
+        "current_units": {
+          "time": "iso8601",
+          "interval": "seconds",
+          "temperature_2m": "\u00b0C",
+          "relative_humidity_2m": "%",
+          "apparent_temperature": "\u00b0C",
+          "precipitation": "mm",
+          "rain": "mm",
+          "weather_code": "wmo code",
+          "wind_speed_10m": "km/h",
+          "wind_direction_10m": "\u00b0",
+          "surface_pressure": "hPa"
+        },
+        "current": {
+          "time": "2026-11-29T10:15",
+          "interval": 900,
+          "temperature_2m": 18.1,
+          "relative_humidity_2m": 71,
+          "apparent_temperature": 17.1,
+          "precipitation": 0.0,
+          "rain": 0.0,
+          "weather_code": 3,
+          "wind_speed_10m": 12.3,
+          "wind_direction_10m": 70,
+          "surface_pressure": 1014.3
+        }
+      }
+    },
+    {
+      "ingestion_metadata": {
+        "batch_id": "20261129_101559",
+        "ingested_at": "2026-11-29T10:15:59.440187+00:00",
+        "data_source_usgs": "USGS Earthquake Hazards Program",
+        "data_source_weather": "Open-Meteo Weather Forecast API",
+        "pipeline_track": "Track A - Earthquake & Weather Alerts (Geospatial)"
+      },
+      "earthquake": {
+        "id": "ci41582456",
+        "properties": {
+          "mag": 1.25,
+          "place": "14 km N of Borrego Springs, CA",
+          "time": 1795945045310,
+          "updated": 1795945710430,
+          "tz": null,
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582456",
+          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/ci41582456.geojson",
+          "felt": null,
+          "cdi": null,
+          "mmi": null,
+          "alert": null,
+          "status": "automatic",
+          "tsunami": 0,
+          "sig": 24,
+          "net": "ci",
+          "code": "41582456",
+          "ids": ",ci41582456,",
+          "sources": ",ci,",
+          "types": ",focal-mechanism,nearby-cities,origin,phase-data,",
+          "nst": 74,
+          "dmin": 0.05605,
+          "rms": 0.19,
+          "gap": 28,
+          "magType": "ml",
+          "type": "earthquake",
+          "title": "M 1.3 - 14 km N of Borrego Springs, CA"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": {
+            "longitude": -116.395,
+            "latitude": 33.37783,
+            "depth_km": 13.13
+          }
+        }
+      },
+      "weather": {
+        "latitude": 33.37561,
+        "longitude": -116.39988,
+        "generationtime_ms": 0.3210306167602539,
+        "utc_offset_seconds": 0,
+        "timezone": "GMT",
+        "timezone_abbreviation": "GMT",
+        "elevation": 594.0,
+        "current_units": {
+          "time": "iso8601",
+          "interval": "seconds",
+          "temperature_2m": "\u00b0C",
+          "relative_humidity_2m": "%",
+          "apparent_temperature": "\u00b0C",
+          "precipitation": "mm",
+          "rain": "mm",
+          "weather_code": "wmo code",
+          "wind_speed_10m": "km/h",
+          "wind_direction_10m": "\u00b0",
+          "surface_pressure": "hPa"
+        },
+        "current": {
+          "time": "2026-11-29T10:15",
+          "interval": 900,
+          "temperature_2m": 17.1,
+          "relative_humidity_2m": 14,
+          "apparent_temperature": 12.1,
           "precipitation": 0.0,
           "rain": 0.0,
           "weather_code": 0,
-          "wind_speed_10m": 5.4,
-          "wind_direction_10m": 221,
+          "wind_speed_10m": 11.7,
+          "wind_direction_10m": 339,
+          "surface_pressure": 943.7
+        }
+      }
+    },
+    {
+      "ingestion_metadata": {
+        "batch_id": "20261129_101559",
+        "ingested_at": "2026-11-29T10:15:59.440187+00:00",
+        "data_source_usgs": "USGS Earthquake Hazards Program",
+        "data_source_weather": "Open-Meteo Weather Forecast API",
+        "pipeline_track": "Track A - Earthquake & Weather Alerts (Geospatial)"
+      },
+      "earthquake": {
+        "id": "nc75471316",
+        "properties": {
+          "mag": 1.77,
+          "place": "6 km NW of The Geysers, CA",
+          "time": 1795945009680,
+          "updated": 1795945106531,
+          "tz": null,
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75471316",
+          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/nc75471316.geojson",
+          "felt": null,
+          "cdi": null,
+          "mmi": null,
+          "alert": null,
+          "status": "automatic",
+          "tsunami": 0,
+          "sig": 48,
+          "net": "nc",
+          "code": "75471316",
+          "ids": ",nc75471316,",
+          "sources": ",nc,",
+          "types": ",nearby-cities,origin,phase-data,",
+          "nst": 39,
+          "dmin": 0.01171,
+          "rms": 0.04,
+          "gap": 54,
+          "magType": "md",
+          "type": "earthquake",
+          "title": "M 1.8 - 6 km NW of The Geysers, CA"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": {
+            "longitude": -122.814331054688,
+            "latitude": 38.8105010986328,
+            "depth_km": 2.11999988555908
+          }
+        }
+      },
+      "weather": {
+        "latitude": 38.821198,
+        "longitude": -122.82583,
+        "generationtime_ms": 0.3342628479003906,
+        "utc_offset_seconds": 0,
+        "timezone": "GMT",
+        "timezone_abbreviation": "GMT",
+        "elevation": 717.0,
+        "current_units": {
+          "time": "iso8601",
+          "interval": "seconds",
+          "temperature_2m": "\u00b0C",
+          "relative_humidity_2m": "%",
+          "apparent_temperature": "\u00b0C",
+          "precipitation": "mm",
+          "rain": "mm",
+          "weather_code": "wmo code",
+          "wind_speed_10m": "km/h",
+          "wind_direction_10m": "\u00b0",
+          "surface_pressure": "hPa"
+        },
+        "current": {
+          "time": "2026-11-29T10:15",
+          "interval": 900,
+          "temperature_2m": 7.8,
+          "relative_humidity_2m": 86,
+          "apparent_temperature": 6.0,
+          "precipitation": 0.0,
+          "rain": 0.0,
+          "weather_code": 1,
+          "wind_speed_10m": 4.8,
+          "wind_direction_10m": 116,
+          "surface_pressure": 926.2
+        }
+      }
+    },
+    {
+      "ingestion_metadata": {
+        "batch_id": "20261129_101559",
+        "ingested_at": "2026-11-29T10:15:59.440187+00:00",
+        "data_source_usgs": "USGS Earthquake Hazards Program",
+        "data_source_weather": "Open-Meteo Weather Forecast API",
+        "pipeline_track": "Track A - Earthquake & Weather Alerts (Geospatial)"
+      },
+      "earthquake": {
+        "id": "aka2026xpyffn",
+        "properties": {
+          "mag": 2,
+          "place": "17 km NNW of Nanwalek, Alaska",
+          "time": 1795944983785,
+          "updated": 1795945055673,
+          "tz": null,
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xpyffn",
+          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/aka2026xpyffn.geojson",
+          "felt": null,
+          "cdi": null,
+          "mmi": null,
+          "alert": null,
+          "status": "automatic",
+          "tsunami": 0,
+          "sig": 62,
+          "net": "ak",
+          "code": "a2026xpyffn",
+          "ids": ",aka2026xpyffn,",
+          "sources": ",ak,",
+          "types": ",origin,phase-data,",
+          "nst": 30,
+          "dmin": 0.6,
+          "rms": 0.6,
+          "gap": 123,
+          "magType": "ml",
+          "type": "earthquake",
+          "title": "M 2.0 - 17 km NNW of Nanwalek, Alaska"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": {
+            "longitude": -152.083,
+            "latitude": 59.487,
+            "depth_km": 57.1
+          }
+        }
+      },
+      "weather": {
+        "latitude": 59.507908,
+        "longitude": -152.0548,
+        "generationtime_ms": 0.20062923431396484,
+        "utc_offset_seconds": 0,
+        "timezone": "GMT",
+        "timezone_abbreviation": "GMT",
+        "elevation": 0.0,
+        "current_units": {
+          "time": "iso8601",
+          "interval": "seconds",
+          "temperature_2m": "\u00b0C",
+          "relative_humidity_2m": "%",
+          "apparent_temperature": "\u00b0C",
+          "precipitation": "mm",
+          "rain": "mm",
+          "weather_code": "wmo code",
+          "wind_speed_10m": "km/h",
+          "wind_direction_10m": "\u00b0",
+          "surface_pressure": "hPa"
+        },
+        "current": {
+          "time": "2026-11-29T10:15",
+          "interval": 900,
+          "temperature_2m": 3.4,
+          "relative_humidity_2m": 78,
+          "apparent_temperature": -1.3,
+          "precipitation": 0.1,
+          "rain": 0.0,
+          "weather_code": 51,
+          "wind_speed_10m": 17.8,
+          "wind_direction_10m": 68,
+          "surface_pressure": 1012.5
+        }
+      }
+    },
+    {
+      "ingestion_metadata": {
+        "batch_id": "20261129_101559",
+        "ingested_at": "2026-11-29T10:15:59.440187+00:00",
+        "data_source_usgs": "USGS Earthquake Hazards Program",
+        "data_source_weather": "Open-Meteo Weather Forecast API",
+        "pipeline_track": "Track A - Earthquake & Weather Alerts (Geospatial)"
+      },
+      "earthquake": {
+        "id": "nc75471306",
+        "properties": {
+          "mag": 1.02,
+          "place": "8 km NW of The Geysers, CA",
+          "time": 1795944877710,
+          "updated": 1795944976126,
+          "tz": null,
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75471306",
+          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/nc75471306.geojson",
+          "felt": null,
+          "cdi": null,
+          "mmi": null,
+          "alert": null,
+          "status": "automatic",
+          "tsunami": 0,
+          "sig": 16,
+          "net": "nc",
+          "code": "75471306",
+          "ids": ",nc75471306,",
+          "sources": ",nc,",
+          "types": ",nearby-cities,origin,phase-data,",
+          "nst": 12,
+          "dmin": 0.004894,
+          "rms": 0.01,
+          "gap": 58,
+          "magType": "md",
+          "type": "earthquake",
+          "title": "M 1.0 - 8 km NW of The Geysers, CA"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": {
+            "longitude": -122.830497741699,
+            "latitude": 38.8264999389648,
+            "depth_km": 2.26999998092651
+          }
+        }
+      },
+      "weather": {
+        "latitude": 38.821198,
+        "longitude": -122.82583,
+        "generationtime_ms": 0.2574920654296875,
+        "utc_offset_seconds": 0,
+        "timezone": "GMT",
+        "timezone_abbreviation": "GMT",
+        "elevation": 734.0,
+        "current_units": {
+          "time": "iso8601",
+          "interval": "seconds",
+          "temperature_2m": "\u00b0C",
+          "relative_humidity_2m": "%",
+          "apparent_temperature": "\u00b0C",
+          "precipitation": "mm",
+          "rain": "mm",
+          "weather_code": "wmo code",
+          "wind_speed_10m": "km/h",
+          "wind_direction_10m": "\u00b0",
+          "surface_pressure": "hPa"
+        },
+        "current": {
+          "time": "2026-11-29T10:15",
+          "interval": 900,
+          "temperature_2m": 7.7,
+          "relative_humidity_2m": 86,
+          "apparent_temperature": 5.8,
+          "precipitation": 0.0,
+          "rain": 0.0,
+          "weather_code": 1,
+          "wind_speed_10m": 4.8,
+          "wind_direction_10m": 116,
+          "surface_pressure": 924.3
+        }
+      }
+    },
+    {
+      "ingestion_metadata": {
+        "batch_id": "20261129_101559",
+        "ingested_at": "2026-11-29T10:15:59.440187+00:00",
+        "data_source_usgs": "USGS Earthquake Hazards Program",
+        "data_source_weather": "Open-Meteo Weather Forecast API",
+        "pipeline_track": "Track A - Earthquake & Weather Alerts (Geospatial)"
+      },
+      "earthquake": {
+        "id": "nc75471301",
+        "properties": {
+          "mag": 1.19,
+          "place": "7 km NW of The Geysers, CA",
+          "time": 1795944091400,
+          "updated": 1795944186442,
+          "tz": null,
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75471301",
+          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/nc75471301.geojson",
+          "felt": null,
+          "cdi": null,
+          "mmi": null,
+          "alert": null,
+          "status": "automatic",
+          "tsunami": 0,
+          "sig": 22,
+          "net": "nc",
+          "code": "75471301",
+          "ids": ",nc75471301,",
+          "sources": ",nc,",
+          "types": ",nearby-cities,origin,phase-data,",
+          "nst": 27,
+          "dmin": 0.002998,
+          "rms": 0.01,
+          "gap": 47,
+          "magType": "md",
+          "type": "earthquake",
+          "title": "M 1.2 - 7 km NW of The Geysers, CA"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": {
+            "longitude": -122.806831359863,
+            "latitude": 38.8250007629395,
+            "depth_km": 2.64000010490417
+          }
+        }
+      },
+      "weather": {
+        "latitude": 38.795242,
+        "longitude": -122.81644,
+        "generationtime_ms": 0.2219676971435547,
+        "utc_offset_seconds": 0,
+        "timezone": "GMT",
+        "timezone_abbreviation": "GMT",
+        "elevation": 675.0,
+        "current_units": {
+          "time": "iso8601",
+          "interval": "seconds",
+          "temperature_2m": "\u00b0C",
+          "relative_humidity_2m": "%",
+          "apparent_temperature": "\u00b0C",
+          "precipitation": "mm",
+          "rain": "mm",
+          "weather_code": "wmo code",
+          "wind_speed_10m": "km/h",
+          "wind_direction_10m": "\u00b0",
+          "surface_pressure": "hPa"
+        },
+        "current": {
+          "time": "2026-11-29T10:15",
+          "interval": 900,
+          "temperature_2m": 8.4,
+          "relative_humidity_2m": 90,
+          "apparent_temperature": 6.3,
+          "precipitation": 0.0,
+          "rain": 0.0,
+          "weather_code": 1,
+          "wind_speed_10m": 9.2,
+          "wind_direction_10m": 139,
           "surface_pressure": 931.2
         }
       }
     },
     {
       "ingestion_metadata": {
-        "batch_id": "20261127_063837",
-        "ingested_at": "2026-11-27T06:38:37.552396+00:00",
+        "batch_id": "20261129_101559",
+        "ingested_at": "2026-11-29T10:15:59.440187+00:00",
         "data_source_usgs": "USGS Earthquake Hazards Program",
         "data_source_weather": "Open-Meteo Weather Forecast API",
         "pipeline_track": "Track A - Earthquake & Weather Alerts (Geospatial)"
       },
       "earthquake": {
-        "id": "nc75469876",
+        "id": "ci41582448",
+        "properties": {
+          "mag": 0.53,
+          "place": "20 km E of Julian, CA",
+          "time": 1795943821050,
+          "updated": 1795944024625,
+          "tz": null,
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582448",
+          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/ci41582448.geojson",
+          "felt": null,
+          "cdi": null,
+          "mmi": null,
+          "alert": null,
+          "status": "automatic",
+          "tsunami": 0,
+          "sig": 4,
+          "net": "ci",
+          "code": "41582448",
+          "ids": ",ci41582448,",
+          "sources": ",ci,",
+          "types": ",nearby-cities,origin,phase-data,",
+          "nst": 38,
+          "dmin": 0.04314,
+          "rms": 0.18,
+          "gap": 75,
+          "magType": "ml",
+          "type": "earthquake",
+          "title": "M 0.5 - 20 km E of Julian, CA"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": {
+            "longitude": -116.39,
+            "latitude": 33.06233,
+            "depth_km": 14.01
+          }
+        }
+      },
+      "weather": {
+        "latitude": 33.075317,
+        "longitude": -116.39074,
+        "generationtime_ms": 0.21386146545410156,
+        "utc_offset_seconds": 0,
+        "timezone": "GMT",
+        "timezone_abbreviation": "GMT",
+        "elevation": 930.0,
+        "current_units": {
+          "time": "iso8601",
+          "interval": "seconds",
+          "temperature_2m": "\u00b0C",
+          "relative_humidity_2m": "%",
+          "apparent_temperature": "\u00b0C",
+          "precipitation": "mm",
+          "rain": "mm",
+          "weather_code": "wmo code",
+          "wind_speed_10m": "km/h",
+          "wind_direction_10m": "\u00b0",
+          "surface_pressure": "hPa"
+        },
+        "current": {
+          "time": "2026-11-29T10:15",
+          "interval": 900,
+          "temperature_2m": 13.7,
+          "relative_humidity_2m": 17,
+          "apparent_temperature": 9.8,
+          "precipitation": 0.0,
+          "rain": 0.0,
+          "weather_code": 0,
+          "wind_speed_10m": 4.3,
+          "wind_direction_10m": 217,
+          "surface_pressure": 906.5
+        }
+      }
+    },
+    {
+      "ingestion_metadata": {
+        "batch_id": "20261129_101559",
+        "ingested_at": "2026-11-29T10:15:59.440187+00:00",
+        "data_source_usgs": "USGS Earthquake Hazards Program",
+        "data_source_weather": "Open-Meteo Weather Forecast API",
+        "pipeline_track": "Track A - Earthquake & Weather Alerts (Geospatial)"
+      },
+      "earthquake": {
+        "id": "nc75471296",
         "properties": {
           "mag": 1.08,
-          "place": "5 km NNW of The Geysers, CA",
-          "time": 1795757229610,
-          "updated": 1795757327509,
+          "place": "10 km NW of The Geysers, CA",
+          "time": 1795943473820,
+          "updated": 1795943571097,
           "tz": null,
-          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75469876",
-          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/nc75469876.geojson",
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75471296",
+          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/nc75471296.geojson",
           "felt": null,
           "cdi": null,
           "mmi": null,
@@ -532,35 +947,35 @@
           "tsunami": 0,
           "sig": 18,
           "net": "nc",
-          "code": "75469876",
-          "ids": ",nc75469876,",
+          "code": "75471296",
+          "ids": ",nc75471296,",
           "sources": ",nc,",
           "types": ",nearby-cities,origin,phase-data,",
-          "nst": 11,
-          "dmin": 0.01449,
-          "rms": 0.02,
-          "gap": 70,
+          "nst": 17,
+          "dmin": 0.004018,
+          "rms": 0.01,
+          "gap": 65,
           "magType": "md",
           "type": "earthquake",
-          "title": "M 1.1 - 5 km NNW of The Geysers, CA"
+          "title": "M 1.1 - 10 km NW of The Geysers, CA"
         },
         "geometry": {
           "type": "Point",
           "coordinates": {
-            "longitude": -122.783500671387,
-            "latitude": 38.8191680908203,
-            "depth_km": 1.52999997138977
+            "longitude": -122.852500915527,
+            "latitude": 38.8296661376953,
+            "depth_km": 1.87000000476837
           }
         }
       },
       "weather": {
-        "latitude": 38.82852,
-        "longitude": -122.7925,
-        "generationtime_ms": 0.1933574676513672,
+        "latitude": 38.839817,
+        "longitude": -122.86858,
+        "generationtime_ms": 0.27489662170410156,
         "utc_offset_seconds": 0,
         "timezone": "GMT",
         "timezone_abbreviation": "GMT",
-        "elevation": 907.0,
+        "elevation": 709.0,
         "current_units": {
           "time": "iso8601",
           "interval": "seconds",
@@ -575,75 +990,241 @@
           "surface_pressure": "hPa"
         },
         "current": {
-          "time": "2026-11-27T06:30",
+          "time": "2026-11-29T10:15",
           "interval": 900,
-          "temperature_2m": 9.8,
-          "relative_humidity_2m": 34,
-          "apparent_temperature": 5.0,
+          "temperature_2m": 8.5,
+          "relative_humidity_2m": 81,
+          "apparent_temperature": 6.3,
           "precipitation": 0.0,
           "rain": 0.0,
           "weather_code": 3,
-          "wind_speed_10m": 13.6,
-          "wind_direction_10m": 64,
-          "surface_pressure": 917.8
+          "wind_speed_10m": 7.4,
+          "wind_direction_10m": 51,
+          "surface_pressure": 927.3
         }
       }
     },
     {
       "ingestion_metadata": {
-        "batch_id": "20261127_063837",
-        "ingested_at": "2026-11-27T06:38:37.552396+00:00",
+        "batch_id": "20261129_101559",
+        "ingested_at": "2026-11-29T10:15:59.440187+00:00",
         "data_source_usgs": "USGS Earthquake Hazards Program",
         "data_source_weather": "Open-Meteo Weather Forecast API",
         "pipeline_track": "Track A - Earthquake & Weather Alerts (Geospatial)"
       },
       "earthquake": {
-        "id": "aka2026xlyanl",
+        "id": "ci41582440",
         "properties": {
-          "mag": 1.9,
-          "place": "93 km NW of Aleneva, Alaska",
-          "time": 1795757043184,
-          "updated": 1795757144409,
+          "mag": 0.84,
+          "place": "4 km ESE of Wrightwood, CA",
+          "time": 1795943209180,
+          "updated": 1795943422432,
           "tz": null,
-          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xlyanl",
-          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/aka2026xlyanl.geojson",
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582440",
+          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/ci41582440.geojson",
           "felt": null,
           "cdi": null,
           "mmi": null,
           "alert": null,
           "status": "automatic",
           "tsunami": 0,
-          "sig": 56,
+          "sig": 11,
+          "net": "ci",
+          "code": "41582440",
+          "ids": ",ci41582440,",
+          "sources": ",ci,",
+          "types": ",nearby-cities,origin,phase-data,",
+          "nst": 33,
+          "dmin": 0.08114,
+          "rms": 0.15,
+          "gap": 75,
+          "magType": "ml",
+          "type": "earthquake",
+          "title": "M 0.8 - 4 km ESE of Wrightwood, CA"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": {
+            "longitude": -117.594,
+            "latitude": 34.34033,
+            "depth_km": 9.76
+          }
+        }
+      },
+      "weather": {
+        "latitude": 34.342068,
+        "longitude": -117.610916,
+        "generationtime_ms": 0.29146671295166016,
+        "utc_offset_seconds": 0,
+        "timezone": "GMT",
+        "timezone_abbreviation": "GMT",
+        "elevation": 1836.0,
+        "current_units": {
+          "time": "iso8601",
+          "interval": "seconds",
+          "temperature_2m": "\u00b0C",
+          "relative_humidity_2m": "%",
+          "apparent_temperature": "\u00b0C",
+          "precipitation": "mm",
+          "rain": "mm",
+          "weather_code": "wmo code",
+          "wind_speed_10m": "km/h",
+          "wind_direction_10m": "\u00b0",
+          "surface_pressure": "hPa"
+        },
+        "current": {
+          "time": "2026-11-29T10:15",
+          "interval": 900,
+          "temperature_2m": 13.0,
+          "relative_humidity_2m": 10,
+          "apparent_temperature": 5.8,
+          "precipitation": 0.0,
+          "rain": 0.0,
+          "weather_code": 2,
+          "wind_speed_10m": 23.7,
+          "wind_direction_10m": 241,
+          "surface_pressure": 816.2
+        }
+      }
+    },
+    {
+      "ingestion_metadata": {
+        "batch_id": "20261129_101559",
+        "ingested_at": "2026-11-29T10:15:59.440187+00:00",
+        "data_source_usgs": "USGS Earthquake Hazards Program",
+        "data_source_weather": "Open-Meteo Weather Forecast API",
+        "pipeline_track": "Track A - Earthquake & Weather Alerts (Geospatial)"
+      },
+      "earthquake": {
+        "id": "ci41582432",
+        "properties": {
+          "mag": 1.08,
+          "place": "6 km N of Lake Henshaw, CA",
+          "time": 1795943096810,
+          "updated": 1795943301277,
+          "tz": null,
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41582432",
+          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/ci41582432.geojson",
+          "felt": null,
+          "cdi": null,
+          "mmi": null,
+          "alert": null,
+          "status": "automatic",
+          "tsunami": 0,
+          "sig": 18,
+          "net": "ci",
+          "code": "41582432",
+          "ids": ",ci41582432,",
+          "sources": ",ci,",
+          "types": ",nearby-cities,origin,phase-data,",
+          "nst": 68,
+          "dmin": 0.06311,
+          "rms": 0.19,
+          "gap": 20,
+          "magType": "ml",
+          "type": "earthquake",
+          "title": "M 1.1 - 6 km N of Lake Henshaw, CA"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": {
+            "longitude": -116.77467,
+            "latitude": 33.29783,
+            "depth_km": 8.29
+          }
+        }
+      },
+      "weather": {
+        "latitude": 33.288513,
+        "longitude": -116.73949,
+        "generationtime_ms": 0.49114227294921875,
+        "utc_offset_seconds": 0,
+        "timezone": "GMT",
+        "timezone_abbreviation": "GMT",
+        "elevation": 891.0,
+        "current_units": {
+          "time": "iso8601",
+          "interval": "seconds",
+          "temperature_2m": "\u00b0C",
+          "relative_humidity_2m": "%",
+          "apparent_temperature": "\u00b0C",
+          "precipitation": "mm",
+          "rain": "mm",
+          "weather_code": "wmo code",
+          "wind_speed_10m": "km/h",
+          "wind_direction_10m": "\u00b0",
+          "surface_pressure": "hPa"
+        },
+        "current": {
+          "time": "2026-11-29T10:15",
+          "interval": 900,
+          "temperature_2m": 10.7,
+          "relative_humidity_2m": 25,
+          "apparent_temperature": 7.3,
+          "precipitation": 0.0,
+          "rain": 0.0,
+          "weather_code": 3,
+          "wind_speed_10m": 1.8,
+          "wind_direction_10m": 359,
+          "surface_pressure": 909.5
+        }
+      }
+    },
+    {
+      "ingestion_metadata": {
+        "batch_id": "20261129_101559",
+        "ingested_at": "2026-11-29T10:15:59.440187+00:00",
+        "data_source_usgs": "USGS Earthquake Hazards Program",
+        "data_source_weather": "Open-Meteo Weather Forecast API",
+        "pipeline_track": "Track A - Earthquake & Weather Alerts (Geospatial)"
+      },
+      "earthquake": {
+        "id": "aka2026xpxias",
+        "properties": {
+          "mag": 1.5,
+          "place": "18 km E of Chenega, Alaska",
+          "time": 1795942878772,
+          "updated": 1795942974084,
+          "tz": null,
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xpxias",
+          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/aka2026xpxias.geojson",
+          "felt": null,
+          "cdi": null,
+          "mmi": null,
+          "alert": null,
+          "status": "automatic",
+          "tsunami": 0,
+          "sig": 35,
           "net": "ak",
-          "code": "a2026xlyanl",
-          "ids": ",aka2026xlyanl,",
+          "code": "a2026xpxias",
+          "ids": ",aka2026xpxias,",
           "sources": ",ak,",
           "types": ",origin,phase-data,",
-          "nst": 37,
+          "nst": 8,
           "dmin": 0.2,
-          "rms": 0.3,
-          "gap": 93,
+          "rms": 1.1,
+          "gap": 164,
           "magType": "ml",
           "type": "earthquake",
-          "title": "M 1.9 - 93 km NW of Aleneva, Alaska"
+          "title": "M 1.5 - 18 km E of Chenega, Alaska"
         },
         "geometry": {
           "type": "Point",
           "coordinates": {
-            "longitude": -154.184,
-            "latitude": 58.56,
-            "depth_km": 89.6
+            "longitude": -147.682,
+            "latitude": 60.098,
+            "depth_km": 2.8
           }
         }
       },
       "weather": {
-        "latitude": 58.594025,
-        "longitude": -154.2572,
-        "generationtime_ms": 2.560257911682129,
+        "latitude": 60.0,
+        "longitude": -147.6334,
+        "generationtime_ms": 0.34487247467041016,
         "utc_offset_seconds": 0,
         "timezone": "GMT",
         "timezone_abbreviation": "GMT",
-        "elevation": 987.0,
+        "elevation": 0.0,
         "current_units": {
           "time": "iso8601",
           "interval": "seconds",
@@ -658,598 +1239,17 @@
           "surface_pressure": "hPa"
         },
         "current": {
-          "time": "2026-11-27T06:30",
+          "time": "2026-11-29T10:15",
           "interval": 900,
-          "temperature_2m": -12.4,
+          "temperature_2m": 1.3,
           "relative_humidity_2m": 94,
-          "apparent_temperature": -16.1,
-          "precipitation": 0.0,
-          "rain": 0.0,
-          "weather_code": 45,
-          "wind_speed_10m": 1.2,
-          "wind_direction_10m": 207,
-          "surface_pressure": 878.7
-        }
-      }
-    },
-    {
-      "ingestion_metadata": {
-        "batch_id": "20261127_063837",
-        "ingested_at": "2026-11-27T06:38:37.552396+00:00",
-        "data_source_usgs": "USGS Earthquake Hazards Program",
-        "data_source_weather": "Open-Meteo Weather Forecast API",
-        "pipeline_track": "Track A - Earthquake & Weather Alerts (Geospatial)"
-      },
-      "earthquake": {
-        "id": "aka2026xlxxzl",
-        "properties": {
-          "mag": 2.1,
-          "place": "68 km E of McCarthy, Alaska",
-          "time": 1795756867630,
-          "updated": 1795756944742,
-          "tz": null,
-          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xlxxzl",
-          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/aka2026xlxxzl.geojson",
-          "felt": null,
-          "cdi": null,
-          "mmi": null,
-          "alert": null,
-          "status": "automatic",
-          "tsunami": 0,
-          "sig": 68,
-          "net": "ak",
-          "code": "a2026xlxxzl",
-          "ids": ",aka2026xlxxzl,",
-          "sources": ",ak,",
-          "types": ",origin,phase-data,",
-          "nst": 23,
-          "dmin": 0.5,
-          "rms": 0.5,
-          "gap": 59,
-          "magType": "ml",
-          "type": "earthquake",
-          "title": "M 2.1 - 68 km E of McCarthy, Alaska"
-        },
-        "geometry": {
-          "type": "Point",
-          "coordinates": {
-            "longitude": -141.66,
-            "latitude": 61.553,
-            "depth_km": 2.2
-          }
-        }
-      },
-      "weather": {
-        "latitude": 61.54657,
-        "longitude": -141.71149,
-        "generationtime_ms": 0.15497207641601562,
-        "utc_offset_seconds": 0,
-        "timezone": "GMT",
-        "timezone_abbreviation": "GMT",
-        "elevation": 2533.0,
-        "current_units": {
-          "time": "iso8601",
-          "interval": "seconds",
-          "temperature_2m": "\u00b0C",
-          "relative_humidity_2m": "%",
-          "apparent_temperature": "\u00b0C",
-          "precipitation": "mm",
-          "rain": "mm",
-          "weather_code": "wmo code",
-          "wind_speed_10m": "km/h",
-          "wind_direction_10m": "\u00b0",
-          "surface_pressure": "hPa"
-        },
-        "current": {
-          "time": "2026-11-27T06:30",
-          "interval": 900,
-          "temperature_2m": -12.9,
-          "relative_humidity_2m": 72,
-          "apparent_temperature": -17.8,
+          "apparent_temperature": -1.4,
           "precipitation": 0.0,
           "rain": 0.0,
           "weather_code": 3,
-          "wind_speed_10m": 8.4,
-          "wind_direction_10m": 200,
-          "surface_pressure": 722.3
-        }
-      }
-    },
-    {
-      "ingestion_metadata": {
-        "batch_id": "20261127_063837",
-        "ingested_at": "2026-11-27T06:38:37.552396+00:00",
-        "data_source_usgs": "USGS Earthquake Hazards Program",
-        "data_source_weather": "Open-Meteo Weather Forecast API",
-        "pipeline_track": "Track A - Earthquake & Weather Alerts (Geospatial)"
-      },
-      "earthquake": {
-        "id": "nc75469871",
-        "properties": {
-          "mag": 1.95,
-          "place": "10 km SE of Pinnacles, CA",
-          "time": 1795756705670,
-          "updated": 1795756801567,
-          "tz": null,
-          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75469871",
-          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/nc75469871.geojson",
-          "felt": null,
-          "cdi": null,
-          "mmi": null,
-          "alert": null,
-          "status": "automatic",
-          "tsunami": 0,
-          "sig": 58,
-          "net": "nc",
-          "code": "75469871",
-          "ids": ",nc75469871,",
-          "sources": ",nc,",
-          "types": ",nearby-cities,origin,phase-data,",
-          "nst": 32,
-          "dmin": 0.01673,
-          "rms": 0.21,
-          "gap": 35,
-          "magType": "md",
-          "type": "earthquake",
-          "title": "M 2.0 - 10 km SE of Pinnacles, CA"
-        },
-        "geometry": {
-          "type": "Point",
-          "coordinates": {
-            "longitude": -121.070999145508,
-            "latitude": 36.468334197998,
-            "depth_km": 7.23000001907349
-          }
-        }
-      },
-      "weather": {
-        "latitude": 36.46149,
-        "longitude": -121.062,
-        "generationtime_ms": 0.9713172912597656,
-        "utc_offset_seconds": 0,
-        "timezone": "GMT",
-        "timezone_abbreviation": "GMT",
-        "elevation": 547.0,
-        "current_units": {
-          "time": "iso8601",
-          "interval": "seconds",
-          "temperature_2m": "\u00b0C",
-          "relative_humidity_2m": "%",
-          "apparent_temperature": "\u00b0C",
-          "precipitation": "mm",
-          "rain": "mm",
-          "weather_code": "wmo code",
-          "wind_speed_10m": "km/h",
-          "wind_direction_10m": "\u00b0",
-          "surface_pressure": "hPa"
-        },
-        "current": {
-          "time": "2026-11-27T06:30",
-          "interval": 900,
-          "temperature_2m": 11.4,
-          "relative_humidity_2m": 43,
-          "apparent_temperature": 6.9,
-          "precipitation": 0.0,
-          "rain": 0.0,
-          "weather_code": 2,
-          "wind_speed_10m": 16.1,
-          "wind_direction_10m": 56,
-          "surface_pressure": 956.4
-        }
-      }
-    },
-    {
-      "ingestion_metadata": {
-        "batch_id": "20261127_063837",
-        "ingested_at": "2026-11-27T06:38:37.552396+00:00",
-        "data_source_usgs": "USGS Earthquake Hazards Program",
-        "data_source_weather": "Open-Meteo Weather Forecast API",
-        "pipeline_track": "Track A - Earthquake & Weather Alerts (Geospatial)"
-      },
-      "earthquake": {
-        "id": "nc75469866",
-        "properties": {
-          "mag": 1.72,
-          "place": "9 km SE of Pinnacles, CA",
-          "time": 1795756443520,
-          "updated": 1795756541225,
-          "tz": null,
-          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75469866",
-          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/nc75469866.geojson",
-          "felt": null,
-          "cdi": null,
-          "mmi": null,
-          "alert": null,
-          "status": "automatic",
-          "tsunami": 0,
-          "sig": 46,
-          "net": "nc",
-          "code": "75469866",
-          "ids": ",nc75469866,",
-          "sources": ",nc,",
-          "types": ",nearby-cities,origin,phase-data,",
-          "nst": 19,
-          "dmin": 0.0202,
-          "rms": 0.12,
-          "gap": 80,
-          "magType": "md",
-          "type": "earthquake",
-          "title": "M 1.7 - 9 km SE of Pinnacles, CA"
-        },
-        "geometry": {
-          "type": "Point",
-          "coordinates": {
-            "longitude": -121.079833984375,
-            "latitude": 36.4651679992676,
-            "depth_km": 6.94999980926514
-          }
-        }
-      },
-      "weather": {
-        "latitude": 36.46149,
-        "longitude": -121.062,
-        "generationtime_ms": 0.3300905227661133,
-        "utc_offset_seconds": 0,
-        "timezone": "GMT",
-        "timezone_abbreviation": "GMT",
-        "elevation": 525.0,
-        "current_units": {
-          "time": "iso8601",
-          "interval": "seconds",
-          "temperature_2m": "\u00b0C",
-          "relative_humidity_2m": "%",
-          "apparent_temperature": "\u00b0C",
-          "precipitation": "mm",
-          "rain": "mm",
-          "weather_code": "wmo code",
-          "wind_speed_10m": "km/h",
-          "wind_direction_10m": "\u00b0",
-          "surface_pressure": "hPa"
-        },
-        "current": {
-          "time": "2026-11-27T06:30",
-          "interval": 900,
-          "temperature_2m": 11.6,
-          "relative_humidity_2m": 43,
-          "apparent_temperature": 7.0,
-          "precipitation": 0.0,
-          "rain": 0.0,
-          "weather_code": 2,
-          "wind_speed_10m": 16.1,
-          "wind_direction_10m": 56,
-          "surface_pressure": 958.9
-        }
-      }
-    },
-    {
-      "ingestion_metadata": {
-        "batch_id": "20261127_063837",
-        "ingested_at": "2026-11-27T06:38:37.552396+00:00",
-        "data_source_usgs": "USGS Earthquake Hazards Program",
-        "data_source_weather": "Open-Meteo Weather Forecast API",
-        "pipeline_track": "Track A - Earthquake & Weather Alerts (Geospatial)"
-      },
-      "earthquake": {
-        "id": "pr71540153",
-        "properties": {
-          "mag": 2.1,
-          "place": "7 km SSE of Maria Antonia, Puerto Rico",
-          "time": 1795756324230,
-          "updated": 1795757327470,
-          "tz": null,
-          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/pr71540153",
-          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/pr71540153.geojson",
-          "felt": null,
-          "cdi": null,
-          "mmi": null,
-          "alert": null,
-          "status": "reviewed",
-          "tsunami": 0,
-          "sig": 68,
-          "net": "pr",
-          "code": "71540153",
-          "ids": ",pr71540153,",
-          "sources": ",pr,",
-          "types": ",origin,phase-data,",
-          "nst": 11,
-          "dmin": 0.05785,
-          "rms": 0.32,
-          "gap": 223,
-          "magType": "md",
-          "type": "earthquake",
-          "title": "M 2.1 - 7 km SSE of Maria Antonia, Puerto Rico"
-        },
-        "geometry": {
-          "type": "Point",
-          "coordinates": {
-            "longitude": -66.8525,
-            "latitude": 17.9228333333333,
-            "depth_km": 15.43
-          }
-        }
-      },
-      "weather": {
-        "latitude": 17.961334,
-        "longitude": -66.90961,
-        "generationtime_ms": 1.1588335037231445,
-        "utc_offset_seconds": 0,
-        "timezone": "GMT",
-        "timezone_abbreviation": "GMT",
-        "elevation": 0.0,
-        "current_units": {
-          "time": "iso8601",
-          "interval": "seconds",
-          "temperature_2m": "\u00b0C",
-          "relative_humidity_2m": "%",
-          "apparent_temperature": "\u00b0C",
-          "precipitation": "mm",
-          "rain": "mm",
-          "weather_code": "wmo code",
-          "wind_speed_10m": "km/h",
-          "wind_direction_10m": "\u00b0",
-          "surface_pressure": "hPa"
-        },
-        "current": {
-          "time": "2026-11-27T06:30",
-          "interval": 900,
-          "temperature_2m": 26.9,
-          "relative_humidity_2m": 74,
-          "apparent_temperature": 29.9,
-          "precipitation": 0.0,
-          "rain": 0.0,
-          "weather_code": 0,
-          "wind_speed_10m": 12.1,
-          "wind_direction_10m": 69,
-          "surface_pressure": 1015.3
-        }
-      }
-    },
-    {
-      "ingestion_metadata": {
-        "batch_id": "20261127_063837",
-        "ingested_at": "2026-11-27T06:38:37.552396+00:00",
-        "data_source_usgs": "USGS Earthquake Hazards Program",
-        "data_source_weather": "Open-Meteo Weather Forecast API",
-        "pipeline_track": "Track A - Earthquake & Weather Alerts (Geospatial)"
-      },
-      "earthquake": {
-        "id": "us6000udua",
-        "properties": {
-          "mag": 5,
-          "place": "Off the coast of Aisen, Chile",
-          "time": 1795754676196,
-          "updated": 1795755778040,
-          "tz": null,
-          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000udua",
-          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/us6000udua.geojson",
-          "felt": null,
-          "cdi": null,
-          "mmi": null,
-          "alert": null,
-          "status": "reviewed",
-          "tsunami": 0,
-          "sig": 385,
-          "net": "us",
-          "code": "6000udua",
-          "ids": ",us6000udua,",
-          "sources": ",us,",
-          "types": ",moment-tensor,origin,phase-data,",
-          "nst": 60,
-          "dmin": 4.481,
-          "rms": 1.06,
-          "gap": 149,
-          "magType": "mww",
-          "type": "earthquake",
-          "title": "M 5.0 - Off the coast of Aisen, Chile"
-        },
-        "geometry": {
-          "type": "Point",
-          "coordinates": {
-            "longitude": -79.7614,
-            "latitude": -44.568,
-            "depth_km": 10
-          }
-        }
-      },
-      "weather": {
-        "latitude": -44.53427,
-        "longitude": -79.76959,
-        "generationtime_ms": 0.1157522201538086,
-        "utc_offset_seconds": 0,
-        "timezone": "GMT",
-        "timezone_abbreviation": "GMT",
-        "elevation": 0.0,
-        "current_units": {
-          "time": "iso8601",
-          "interval": "seconds",
-          "temperature_2m": "\u00b0C",
-          "relative_humidity_2m": "%",
-          "apparent_temperature": "\u00b0C",
-          "precipitation": "mm",
-          "rain": "mm",
-          "weather_code": "wmo code",
-          "wind_speed_10m": "km/h",
-          "wind_direction_10m": "\u00b0",
-          "surface_pressure": "hPa"
-        },
-        "current": {
-          "time": "2026-11-27T06:30",
-          "interval": 900,
-          "temperature_2m": 12.5,
-          "relative_humidity_2m": 85,
-          "apparent_temperature": 8.0,
-          "precipitation": 0.0,
-          "rain": 0.0,
-          "weather_code": 3,
-          "wind_speed_10m": 31.3,
-          "wind_direction_10m": 302,
-          "surface_pressure": 1019.6
-        }
-      }
-    },
-    {
-      "ingestion_metadata": {
-        "batch_id": "20261127_063837",
-        "ingested_at": "2026-11-27T06:38:37.552396+00:00",
-        "data_source_usgs": "USGS Earthquake Hazards Program",
-        "data_source_weather": "Open-Meteo Weather Forecast API",
-        "pipeline_track": "Track A - Earthquake & Weather Alerts (Geospatial)"
-      },
-      "earthquake": {
-        "id": "us6000udu6",
-        "properties": {
-          "mag": 4.6,
-          "place": "155 km WNW of Tobelo, Indonesia",
-          "time": 1795753030107,
-          "updated": 1795753991040,
-          "tz": null,
-          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000udu6",
-          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/us6000udu6.geojson",
-          "felt": null,
-          "cdi": null,
-          "mmi": null,
-          "alert": null,
-          "status": "reviewed",
-          "tsunami": 0,
-          "sig": 326,
-          "net": "us",
-          "code": "6000udu6",
-          "ids": ",us6000udu6,",
-          "sources": ",us,",
-          "types": ",origin,phase-data,",
-          "nst": 36,
-          "dmin": 9.829,
-          "rms": 0.81,
-          "gap": 105,
-          "magType": "mb",
-          "type": "earthquake",
-          "title": "M 4.6 - 155 km WNW of Tobelo, Indonesia"
-        },
-        "geometry": {
-          "type": "Point",
-          "coordinates": {
-            "longitude": 126.6462,
-            "latitude": 2.0437,
-            "depth_km": 42.538
-          }
-        }
-      },
-      "weather": {
-        "latitude": 2.0738137,
-        "longitude": 126.645424,
-        "generationtime_ms": 0.16641616821289062,
-        "utc_offset_seconds": 0,
-        "timezone": "GMT",
-        "timezone_abbreviation": "GMT",
-        "elevation": 0.0,
-        "current_units": {
-          "time": "iso8601",
-          "interval": "seconds",
-          "temperature_2m": "\u00b0C",
-          "relative_humidity_2m": "%",
-          "apparent_temperature": "\u00b0C",
-          "precipitation": "mm",
-          "rain": "mm",
-          "weather_code": "wmo code",
-          "wind_speed_10m": "km/h",
-          "wind_direction_10m": "\u00b0",
-          "surface_pressure": "hPa"
-        },
-        "current": {
-          "time": "2026-11-27T06:30",
-          "interval": 900,
-          "temperature_2m": 29.2,
-          "relative_humidity_2m": 72,
-          "apparent_temperature": 32.5,
-          "precipitation": 0.0,
-          "rain": 0.0,
-          "weather_code": 0,
-          "wind_speed_10m": 17.7,
-          "wind_direction_10m": 38,
-          "surface_pressure": 1011.1
-        }
-      }
-    },
-    {
-      "ingestion_metadata": {
-        "batch_id": "20261127_063837",
-        "ingested_at": "2026-11-27T06:38:37.552396+00:00",
-        "data_source_usgs": "USGS Earthquake Hazards Program",
-        "data_source_weather": "Open-Meteo Weather Forecast API",
-        "pipeline_track": "Track A - Earthquake & Weather Alerts (Geospatial)"
-      },
-      "earthquake": {
-        "id": "nc75469861",
-        "properties": {
-          "mag": 0.72,
-          "place": "8 km NW of The Geysers, CA",
-          "time": 1795752334670,
-          "updated": 1795752432856,
-          "tz": null,
-          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75469861",
-          "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/nc75469861.geojson",
-          "felt": null,
-          "cdi": null,
-          "mmi": null,
-          "alert": null,
-          "status": "automatic",
-          "tsunami": 0,
-          "sig": 8,
-          "net": "nc",
-          "code": "75469861",
-          "ids": ",nc75469861,",
-          "sources": ",nc,",
-          "types": ",nearby-cities,origin,phase-data,",
-          "nst": 13,
-          "dmin": 0.01559,
-          "rms": 0.02,
-          "gap": 69,
-          "magType": "md",
-          "type": "earthquake",
-          "title": "M 0.7 - 8 km NW of The Geysers, CA"
-        },
-        "geometry": {
-          "type": "Point",
-          "coordinates": {
-            "longitude": -122.81600189209,
-            "latitude": 38.8278350830078,
-            "depth_km": 1.44000005722046
-          }
-        }
-      },
-      "weather": {
-        "latitude": 38.821198,
-        "longitude": -122.82583,
-        "generationtime_ms": 0.21946430206298828,
-        "utc_offset_seconds": 0,
-        "timezone": "GMT",
-        "timezone_abbreviation": "GMT",
-        "elevation": 600.0,
-        "current_units": {
-          "time": "iso8601",
-          "interval": "seconds",
-          "temperature_2m": "\u00b0C",
-          "relative_humidity_2m": "%",
-          "apparent_temperature": "\u00b0C",
-          "precipitation": "mm",
-          "rain": "mm",
-          "weather_code": "wmo code",
-          "wind_speed_10m": "km/h",
-          "wind_direction_10m": "\u00b0",
-          "surface_pressure": "hPa"
-        },
-        "current": {
-          "time": "2026-11-27T06:30",
-          "interval": 900,
-          "temperature_2m": 12.4,
-          "relative_humidity_2m": 36,
-          "apparent_temperature": 7.0,
-          "precipitation": 0.0,
-          "rain": 0.0,
-          "weather_code": 3,
-          "wind_speed_10m": 20.8,
-          "wind_direction_10m": 46,
-          "surface_pressure": 952.5
+          "wind_speed_10m": 4.9,
+          "wind_direction_10m": 24,
+          "surface_pressure": 1016.1
         }
       }
     }

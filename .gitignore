@@ -19,3 +19,6 @@ data/test_*.db
 
 # Keep landing zone samples
 !landing_zone/sample_earthquake_weather_raw.json
+
+# Generated raw ingestion files
+landing_zone/earthquake_weather_raw_*.json

@@ -162,7 +162,7 @@ def generate_dashboard_html(data: Dict[str, Any]) -> str:
       </div>
       <div class="text-right text-xs text-slate-400">
         <div>Generated: <span class="text-slate-200 font-mono" id="ts-field">{data["generated_at"]}</span></div>
-        <div>Data Engine: <span class="text-sky-400 font-medium">Databricks Delta Lake / SQLite 3NF Star Schema</span></div>
+<div>Data Engine: <span class="text-sky-400 font-medium">SQLite 3NF + Star Schema</span></div>
       </div>
     </header>
 
@@ -249,11 +249,15 @@ def generate_dashboard_html(data: Dict[str, Any]) -> str:
           <input
             id="search-input"
             type="text"
+            aria-label="Search earthquake events"
+            title="Search earthquake events"
             placeholder="Search region, location, weather..."
             class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-500"
           />
           <select
             id="filter-category"
+            aria-label="Filter by magnitude category"
+            title="Filter by magnitude category"
             class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-sky-500"
           >
             <option value="ALL">All Magnitudes</option>
@@ -287,7 +291,7 @@ def generate_dashboard_html(data: Dict[str, Any]) -> str:
       </div>
       <div class="text-[11px] text-slate-500 flex justify-between items-center pt-2">
         <span id="record-count-indicator">Showing records...</span>
-        <span>Storage Engine: <strong>Databricks Delta Lake / SQLite 3NF</strong></span>
+        <span>Storage Engine: <strong>Medallion Architecture Design</strong></span>
       </div>
     </div>
 
